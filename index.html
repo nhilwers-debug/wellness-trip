@@ -134,6 +134,13 @@ section{margin-top:44px}
 .stop .num.none{background:#D6CFC8}
 .stop b{display:block;font-size:15px}.stop span{font-size:13px;color:#6e6e73}
 .stop .walk{margin-left:auto;font-size:12px;color:#8e8e93;white-space:nowrap}
+.orga{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:28px 20px 60px}
+.orga .obox{max-width:620px;margin:0 auto}.orga h2{font-size:30px;margin:6px 0 6px}
+.olist{padding:8px 16px}.orow{display:flex;gap:14px;padding:12px 0}.otime{font-weight:700;font-size:15px;width:48px;flex:none;color:var(--accent)}
+.obody b{display:block;font-size:16px}.obody small{color:var(--sub);font-size:13px}
+.otodo{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}.otodo input{width:20px;height:20px;accent-color:#1d1d1f}
+.otodo a{color:#1d1d1f;font-weight:600}.oleg{font-size:13px;color:var(--sub);padding:2px 0 2px 62px}.oleg a{color:var(--sub)}
+.otip{margin-top:16px;font-size:14px;background:#F3EDE6;border-radius:14px;padding:12px 14px}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -801,11 +808,60 @@ document.getElementById('reserve').onclick=()=>{
   document.getElementById('done').classList.add('on');
 };
 document.getElementById('edit').onclick=()=>document.getElementById('done').classList.remove('on');
+
+// ---------- Nicos Übersicht (Organizer-Ansicht) ----------
+function orgaLink(){
+  const data=plan.map(p=>[p.id,p.place?p.place.n:'',p.food||'',p.mode||'']);
+  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'#orga='+enc;
+}
+function orgaFromHash(){
+  const m=location.hash.match(/^#orga=(.+)$/); if(!m) return null;
+  try{ const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
+    return j.map(([id,pn,food,mode])=>{ const e={id}; if(food) e.food=food; if(mode) e.mode=mode;
+      if(pn){ const pl=Object.values(PLACES).flat().find(x=>x.n===pn); if(pl) e.place=pl; } return e; });
+  }catch(e){ return null; }
+}
+const TODO={
+  candle:['🎟 Tickets kaufen','https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/'],
+  elphikonzert:['🎟 Tickets kaufen','https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176'],
+  turnkunst:['🎟 Tickets kaufen','https://www.eventim.de/event/feuerwerk-der-turnkunst-hope-tournee-2027-barclays-arena-21089999/'],
+  lichter:['🎟 Fahrt buchen','https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704'],
+  planetarium:['🎟 Show & Tickets wählen','https://www.planetarium-hamburg.de'],
+  wunderland:['🎟 Zeitfenster buchen','https://www.miniatur-wunderland.de'],
+  puzzle:['📞 Tisch reservieren','https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/'],
+  kino:['🎬 Film & Kino aussuchen','https://www.google.com/search?q=Kino+Hamburg+Programm+30.01.2027']
+};
+function showOrga(p0){
+  plan=p0; const S=schedule();
+  const ck=JSON.parse(localStorage.getItem('wt-orga-ck')||'{}');
+  const rows=plan.map((p,i)=>{
+    const a=find(p.id); if(!a) return '';
+    const g=stopGeo(p), name=p.place?p.place.n:a.t;
+    let todo=TODO[p.id];
+    if(p.place && p.place.web) todo=['🛏 Zimmer buchen + Parkplatz reservieren',p.place.web];
+    else if(p.place) todo=['📞 Tisch reservieren',`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.place.n+' Hamburg '+p.place.a)}`];
+    if(p.id==='spa') todo=null;
+    const leg=S[i].leg&&!S[i].leg.unknown?`<div class="oleg">${MODES[S[i].leg.mode].em} ca. ${S[i].leg.min} Min. ${MODES[S[i].leg.mode].t} · <a href="${appleDir(S[i].leg.from,S[i].leg.to,S[i].leg.mode)}" target="_blank">Route</a></div>`:'';
+    const key=p.id+':'+name;
+    return leg+`<div class="orow"><div class="otime">${hm(S[i].start)}</div><div class="obody"><b>${a.em} ${name}</b>
+      <small>${p.place?a.t+' · '+p.place.a:(g?g.a:'')}${FIX[p.id]?' · feste Uhrzeit':''}</small>
+      ${todo?`<label class="otodo"><input type="checkbox" data-k="${key}" ${ck[key]?'checked':''}> <a href="${todo[1]}" target="_blank">${todo[0]}</a></label>`:''}</div></div>`;
+  }).join('');
+  const o=document.createElement('div'); o.className='orga';
+  o.innerHTML=`<div class="obox"><p class="eyebrow">Nur für Nico 🤫</p><h2>Ihr Plan für den 30.01.</h2>
+    <p class="lead" style="font-size:15px">Alles, was du noch buchen oder reservieren musst. Haken setzen, wenn erledigt.</p>
+    <div class="card olist">${rows}</div>
+    <p class="otip">💡 Auto morgens am B&B Harburg parken (Stellplatz vorher reservieren), zu Fuß zum Spa, danach S-Bahn ab Harburg Rathaus.</p></div>`;
+  document.body.appendChild(o);
+  o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ ck[c.dataset.k]=c.checked; try{localStorage.setItem('wt-orga-ck',JSON.stringify(ck));}catch(e){} });
+}
 document.getElementById('send').onclick=async()=>{
-  const text='Mein Wellness-Tag am 30.01. in Hamburg:\n\n'+summary().join('\n')+'\n\nReserviert! ❤️';
+  const text='Mein Wellness-Tag am 30.01. in Hamburg:\n\n'+summary().join('\n')+'\n\nReserviert! ❤️\n\nDein Spickzettel: '+orgaLink();
   if (navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name==='AbortError') return; } }
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 };
+{ const op=orgaFromHash(); if(op) showOrga(op); }
 </script>
 </body>
 </html>
