@@ -147,7 +147,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <main class="wrap">
-  <div class="eyebrow">Weihnachtsgeschenk 2026</div>
+  <div class="eyebrow">Für dich 🎁</div>
   <h1>Unser<br>Wellness-Tag.</h1>
   <p class="lead">Hamburg · Samstag, 30. Januar 2027</p>
 
@@ -159,24 +159,22 @@ footer b{color:var(--ink)}
   </div>
 
   <section>
-    <h2>Das Wichtigste</h2>
+    <h2>Das erwartet uns</h2>
     <div class="card details">
       <div class="row"><div class="ic">🧖‍♀️</div>
-        <div><small>Was</small><strong>Private Spa-Suite für uns zwei</strong><p>Eigene Sauna, Whirlpool, Regendusche, Lounge. Keine fremden Blicke.</p></div></div>
+        <div><small>Was</small><strong>Unser eigenes Spa</strong><p>Sauna, Whirlpool und Regendusche. Zwei Stunden nur für uns.</p></div></div>
       <div class="row"><div class="ic">🕘</div>
-        <div><small>Wann</small><strong>Sa, 30.01.2027 · 09:30 – 11:30</strong><p>Am besten 15 Minuten vorher da sein.</p></div></div>
+        <div><small>Wann</small><strong>Sa, 30.01.2027 · 09:30 – 11:30</strong></div></div>
       <div class="row"><div class="ic">📍</div>
-        <div><small>Wo</small><strong>MyWellness Hamburg-Harburg</strong><p>Wilstorfer Straße 48, Hamburg · <a href="https://maps.apple.com/?q=Wilstorfer+Stra%C3%9Fe+48,+21073+Hamburg" target="_blank" rel="noopener">Route öffnen</a></p></div></div>
-      <div class="row"><div class="ic">🅿️</div>
-        <div><small>Parken</small><strong>Parkhaus „Harburg Carrée“</strong><p>2 Gehminuten entfernt.</p></div></div>
+        <div><small>Wo</small><strong>Hamburg</strong></div></div>
       <div class="row"><div class="ic">🎁</div>
-        <div><small>Mitbringen</small><strong>Nur dich.</strong><p>Bademantel, Handtücher und Pflege sind vor Ort.</p></div></div>
+        <div><small>Mitbringen</small><strong>Nur dich.</strong><p>Um den Rest kümmere ich mich.</p></div></div>
     </div>
   </section>
 
   <section>
-    <h2>Stell dir deinen Tag zusammen</h2>
-    <p class="hint">Tipp auf eine Idee oder zieh sie in deinen Tag. Die Reihenfolge änderst du per Ziehen.</p>
+    <h2>Und drumherum?</h2>
+    <p class="hint">Du entscheidest. Tipp an, worauf du Lust hast.</p>
 
     <div class="card day" id="day"></div>
 
@@ -200,9 +198,9 @@ footer b{color:var(--ink)}
   <div class="box">
     <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Reserviert!</h2>
-    <p class="lead" style="font-size:17px">Dein persönlicher Tag steht. Schick ihn Nico, damit er alles vorbereiten kann.</p>
+    <p class="lead" style="font-size:17px">Dein Tag steht. Schick ihn mir, ich kümmere mich um den Rest.</p>
     <div class="card ticket" id="ticket"></div>
-    <button class="btn2 dark" id="send">An Nico schicken</button>
+    <button class="btn2 dark" id="send">An Nico schicken 💌</button>
     <button class="btn2 light" id="edit">Nochmal ändern</button>
   </div>
 </div>
@@ -225,18 +223,18 @@ const FOOD = [
 ];
 // vegan bzw. vegetarisch freundlich, Stand Dez. 2026
 const PLACES = {
-  it:[{n:'Piazza Romana',a:'Rotherbaum',d:'Italiener mit vegetarisch-veganer Karte, top bewertet'}],
+  it:[{n:'Piazza Romana',a:'Rotherbaum',d:'Italiener mit veganer Karte'}],
   as:[{n:'Buddha Kitchen',a:'Harburg',d:'Rein vegan, beliebt in Harburg',near:true},
       {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, deutsch-asiatisch, warmes Ambiente'},
       {n:'Vilai Vegan House',a:'Ottensen',d:'Vegan & sehr gut bewertet'}],
   bu:[{n:'Happenpappen',a:'St. Pauli',d:'Vollwertig vegan, hausgemachte Saucen'},
-      {n:'Peter Pane',a:'Innenstadt',d:'Burger-Kette mit vielen veganen Patties'}],
-  br:[{n:'Good One Café',a:'Eimsbüttel',d:'Rein vegan, Brunch-Liebling (reservieren!)'},
+      {n:'Peter Pane',a:'Innenstadt',d:'Viele vegane Burger'}],
+  br:[{n:'Good One Café',a:'Eimsbüttel',d:'Rein vegan, der Brunch-Liebling'},
       {n:'Mamalicious',a:'Schanzenviertel',d:'Pancake-Türme & veganes „Rührei“'},
       {n:'Café Miller',a:'St. Pauli',d:'Vegan mit St.-Pauli-Charme'}],
   cafe:[{n:'Café Beerental',a:'Harburg',d:'Ruhig gelegen, immer vegane Torte',near:true},
         {n:'Manos Vegan Cake',a:'Ottensen',d:'Alles vegan: Kuchen & Torten'}],
-  fe:[{n:'The Vegan Eagle',a:'Hamburg',d:'Gehobene vegane Küche, saisonale Karte'},
+  fe:[{n:'The Vegan Eagle',a:'Hamburg',d:'Fein und komplett vegan'},
       {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, schön für den Abend'}]
 };
 const IDEAS = {
@@ -265,7 +263,7 @@ const IDEAS = {
 };
 const ALL = Object.values(IDEAS).flat();
 const INFO = {
-  spa:{wiki:null,img:null,txt:'Eure eigene Suite: Sauna, Massage-Whirlpool, Regendusche und Lounge. Licht, Musik und Saunaduft stellt ihr selbst ein, Snacks kommen kontaktlos durch eine Durchreiche.',web:'https://mywellness.de/standorte/hamburg-harburg/',map:'MyWellness Wilstorfer Straße 48 Hamburg'},
+  spa:{wiki:null,img:null,txt:'Zwei Stunden nur wir zwei: Sauna, Whirlpool, Regendusche und eine Lounge zum Rumliegen. Licht, Musik und Saunaduft suchen wir uns selbst aus.',map:null},
   alster:{wiki:'Außenalster',map:'Außenalster Hamburg'},
   elbstrand:{wiki:'Övelgönne',map:'Elbstrand Övelgönne Hamburg'},
   planten:{wiki:'Planten un Blomen',map:'Planten un Blomen Hamburg'},
@@ -274,12 +272,12 @@ const INFO = {
   wunderland:{wiki:'Miniatur Wunderland',web:'https://www.miniatur-wunderland.de',map:'Miniatur Wunderland Hamburg'},
   landungs:{wiki:'St. Pauli-Landungsbrücken',map:'Landungsbrücken Hamburg'},
   shopping:{wiki:'Mönckebergstraße',map:'Mönckebergstraße Hamburg'},
-  kino:{txt:'Popcorn, Decke im Kopf und ein guter Film. Was läuft, seht ihr kurz vorher.',map:'Kino Hamburg'},
-  couch:{txt:'Nach Sauna und Whirlpool einfach nach Hause, Tee, Decke, Serie. Auch ein Plan.'},
-  fruehstueck:{txt:'Vegane Brunch-Tipps: Good One Café, Mamalicious, Café Miller. Beim Hinzufügen kannst du eins auswählen.',img:null},
-  mittag:{txt:'Nach dem Spa hat man Hunger. Wähl beim Hinzufügen Italienisch, Asiatisch, Burger und mehr, alles vegan-freundlich.'},
-  kaffee:{txt:'Vegane Torten: Café Beerental (Harburg, nah am Spa) oder Manos Vegan Cake in Ottensen.'},
-  abend:{txt:'Zum Ausklang: z. B. The Vegan Eagle für gehobene vegane Küche oder entspannt asiatisch.'}
+  kino:{txt:'Popcorn und ein guter Film.',map:'Kino Hamburg'},
+  couch:{txt:'Nach dem Spa ab nach Hause: Tee, Decke, Serie.'},
+  fruehstueck:{txt:'Gemütlich und vegan in den Tag starten.'},
+  mittag:{txt:'Nach dem Spa haben wir bestimmt Hunger. Du suchst aus, worauf du Lust hast.'},
+  kaffee:{txt:'Ein Stück vegane Torte und ein Kaffee.'},
+  abend:{txt:'Den Tag schön ausklingen lassen.'}
 };
 const wikiCache={};
 async function wiki(title){
@@ -290,7 +288,7 @@ async function wiki(title){
   }catch(e){ return null; }
 }
 
-const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'09:30 – 11:30 · fix',fixed:true};
+const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'09:30 – 11:30',fixed:true};
 
 let plan = [];
 try { plan = JSON.parse(localStorage.getItem('wt-plan')||'null') || []; } catch(e){}
@@ -319,7 +317,7 @@ function renderDay(){
   });
   if (plan.length === 1){
     const e = document.createElement('div'); e.className='empty';
-    e.textContent = 'Noch leer. Zieh hier was rein oder tipp unten auf eine Idee.';
+    e.textContent = 'Hier landet, was du dir aussuchst.';
     dayEl.appendChild(e);
   }
 }
@@ -373,7 +371,7 @@ function askFood(entry,a){
 function showPlaces(entry,a,k){
   const list=PLACES[k]||[];
   document.getElementById('sheetTitle').textContent = 'Wie wär’s hiermit?';
-  document.getElementById('sheetSub').textContent = 'Gut bewertet & vegan-freundlich. Tipp zum Auswählen.';
+  document.getElementById('sheetSub').textContent = 'Alles vegan-freundlich 🌱';
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(pl=>{
     const b=document.createElement('div'); b.className='place';
@@ -399,7 +397,7 @@ function openPlaceInfo(pl,entry,fromEl,k){
       <div class="fbody">
         <h3>${pl.n}</h3>
         <p class="fsub">${pl.a}${pl.near?' · nah am Spa':''}</p>
-        <p class="ftxt">${pl.d}. Vegan bzw. vegetarisch freundlich. Öffnungszeiten am besten vorher checken.</p>
+        <p class="ftxt">${pl.d}.</p>
         <div class="fbtns">
           <button class="fb dark" id="fpick">Das nehmen wir</button>
           <a class="fb" href="${web}" target="_blank" rel="noopener">🌐 Website & Bilder</a>
