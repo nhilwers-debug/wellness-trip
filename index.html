@@ -340,6 +340,16 @@ const IDEAS = {
     {id:'landungs',em:'⚓️',t:'Landungsbrücken & Elbtunnel',s:'Hamburg-Klassiker'},
     {id:'binnenhafen',em:'⛵️',t:'Harburger Binnenhafen',s:'Alte Speicher & Schlossinsel'}
   ],
+  'Nur am 30.01.':[
+    {id:'candle',em:'🕯️',t:'Candlelight-Konzert',s:'Love Songs · 17:30 · ab 29,50 €'},
+    {id:'elphikonzert',em:'🎷',t:'Abend in der Elphi',s:'Orchester & Saxophon · 20 Uhr · ab 14 €'},
+    {id:'turnkunst',em:'🤸‍♀️',t:'Feuerwerk der Turnkunst',s:'Akrobatik-Show · 14 oder 19 Uhr'}
+  ],
+  'Was Besonderes':[
+    {id:'lichter',em:'🚢',t:'Hafen-Lichterfahrt',s:'Im Dunkeln durch den Hafen · ab ca. 26 €'},
+    {id:'planetarium',em:'🌌',t:'Planetarium',s:'Zurücklehnen, Sterne gucken · ca. 12 €'},
+    {id:'puzzle',em:'🍸',t:'Drinks über den Dächern',s:'Puzzle Bar · 15. Stock · ab 18 Uhr'}
+  ],
   'Entspannt':[
     {id:'shopping',em:'🛍️',t:'Bummeln in der Innenstadt',s:'Ein bisschen stöbern'},
     {id:'kino',em:'🎬',t:'Kino',s:'Popcorn inklusive'},
@@ -368,6 +378,12 @@ const INFO = {
   mittag:{txt:'Nach dem Spa haben wir bestimmt Hunger. Du suchst aus, worauf du Lust hast.'},
   kaffee:{txt:'Ein Stück vegane Torte und ein Kaffee.'},
   abend:{txt:'Den Tag schön ausklingen lassen.'},
+  candle:{web:'https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/',map:'Hauptkirche St. Petri Hamburg',txt:'Romantische Love Songs in der ältesten Kirche Hamburgs, nur bei Kerzenlicht. Samstag, 17:30 Uhr in St. Petri. Tickets ab 29,50 €.'},
+  elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Orchester trifft Saxophon-Quartett, Samstag um 20 Uhr im Großen Saal. Tickets ab 14 €.'},
+  turnkunst:{web:'https://www.eventim.de/event/feuerwerk-der-turnkunst-hope-tournee-2027-barclays-arena-21089999/',map:'Barclays Arena Hamburg',txt:'Europas erfolgreichste Turnshow „hope“: Akrobatik, Live-Musik und Comedy. Samstag um 14 oder 19 Uhr in der Barclays Arena. Das Ticket gilt auch für Bus & Bahn.'},
+  lichter:{web:'https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704',map:'Landungsbrücken Hamburg',txt:'Nach Sonnenuntergang mit der Barkasse ab den Landungsbrücken durch den beleuchteten Hafen und, wenn die Tide passt, durch die Speicherstadt.'},
+  planetarium:{wiki:'Planetarium Hamburg',web:'https://www.planetarium-hamburg.de',map:'Planetarium Hamburg',txt:'Im alten Wasserturm im Stadtpark: zurücklehnen und unter dem Sternenhimmel durchs Universum reisen.'},
+  puzzle:{web:'https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/',map:'Puzzle Bar Hamburg',txt:'Cocktails im 15. Stock mit Blick auf Elphi, Hafen und Michel. Die Bar ist von Sternekoch Kevin Fehling. Am besten reservieren.'},
   hotel:{txt:'Nicht heimfahren, sondern einfach in Hamburg bleiben. Am Sonntag gemütlich frühstücken und noch eine Runde drehen.'}
 };
 const wikiCache={};
@@ -440,7 +456,7 @@ function renderPool(){
 
 // ---------- Karte ----------
 const GEO = {
-  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
+  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], candle:[53.5505,9.9965,'Altstadt'], elphikonzert:[53.54129,9.98421,'HafenCity'], turnkunst:[53.5895,9.8995,'Bahrenfeld'], lichter:[53.5456,9.9704,'Landungsbrücken'], planetarium:[53.5973,10.0092,'Stadtpark'], puzzle:[53.54036,10.0076,'HafenCity'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
   planten:[53.56196,9.98133,'St. Pauli'], elphi:[53.54129,9.98421,'HafenCity'], speicher:[53.54401,9.98698,'HafenCity'],
   wunderland:[53.54382,9.98894,'HafenCity'], landungs:[53.54555,9.97037,'St. Pauli'], shopping:[53.55127,10.0019,'Innenstadt']
 };
