@@ -140,6 +140,7 @@ section{margin-top:44px}
 .place{grid-column:1/-1;display:flex;gap:8px;align-items:stretch}
 .place .pick{flex:1;text-align:left;border:0;padding:14px 16px;border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:2px}
 .place .pick b{font-size:16px}.place .pick span{font-size:13px;color:var(--accent);font-weight:500}.place .pick small{font-size:13px;color:var(--sub)}
+.place .pick .tipb{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#C9653D;margin-bottom:2px}
 .place .pick .dist{font-style:normal;font-size:12px;font-weight:600;color:#1d1d1f;background:#F0ECE7;border-radius:999px;padding:3px 9px;align-self:flex-start;margin-top:6px}
 .place .pinfo{width:52px;border:0;color:var(--sub);font-family:Georgia,serif;font-style:italic;font-weight:600;cursor:pointer;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .opt.skip{grid-column:1/-1;background:transparent;box-shadow:none;color:var(--sub);font-size:15px}
@@ -222,6 +223,8 @@ footer b{color:var(--ink)}
         <div><small>Wann</small><strong>Sa, 30.01.2027 · 09:30 – 11:30</strong></div></div>
       <div class="row"><div class="ic">📍</div>
         <div><small>Wo</small><strong>Hamburg</strong></div></div>
+      <div class="row"><div class="ic">🚗</div>
+        <div><small>Anreise</small><strong>Ich fahre, du entspannst.</strong><p>Wenn wir bleiben, parken wir am Hotel und laufen zum Spa.</p></div></div>
       <div class="row"><div class="ic">🎁</div>
         <div><small>Mitbringen</small><strong>Nur dich.</strong><p>Um den Rest kümmere ich mich.</p></div></div>
     </div>
@@ -315,7 +318,7 @@ const PLACES = {
       {n:'Heimatjuwel',a:'Eimsbüttel',d:'Rein vegetarisches Menü',ll:[53.58013,9.9477]},
       {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, schön für den Abend',ll:[53.57606,9.95338]},
       {n:'The Vegan Eagle',a:'Langenhorn',d:'Komplett vegan, mit Anspruch',ll:[53.64451,10.01236]}],
-  hotel:[{n:'B&B Hotel Hamburg-Harburg',a:'Harburg',d:'Zu Fuß zum Spa · 🅿️ Parkplatz · 8,6/10',ll:[53.46204,9.98662],web:'https://www.hotel-bb.com/de/hotel/hamburg-harburg'},
+  hotel:[{n:'B&B Hotel Hamburg-Harburg',a:'Harburg',tip:true,d:'Zu Fuß zum Spa · 🅿️ Parkplatz · 8,6/10',ll:[53.46204,9.98662],web:'https://www.hotel-bb.com/de/hotel/hamburg-harburg'},
          {n:'B&B Hotel Hamburg-Altona',a:'Ottensen',d:'Viele Cafés um die Ecke · 🅿️ Parkplatz · 8,6/10',ll:[53.56328,9.92989],web:'https://www.hotel-bb.com/de/hotel/hamburg-altona'},
          {n:'Premier Inn City Berliner Tor',a:'Hamburg-Mitte',d:'Nah an der Innenstadt · 🅿️ Parkplatz · 8,1/10',ll:[53.55144,10.03185],web:'https://www.premierinn.com/de/de/hotels/deutschland/hamburg/hamburg/hamburg-city-berliner-tor.html'}]
 };
@@ -534,13 +537,13 @@ function refStop(entry){
 }
 function showPlaces(entry,a,k){
   const ref=refStop(entry);
-  const list=(PLACES[k]||[]).map(pl=>({pl,d:km(ref.ll,pl.ll)})).sort((x,y)=>x.d-y.d);
+  const list=(PLACES[k]||[]).map(pl=>({pl,d:km(ref.ll,pl.ll)})).sort((x,y)=>(y.pl.tip?1:0)-(x.pl.tip?1:0)||x.d-y.d);
   document.getElementById('sheetTitle').textContent = k==='hotel' ? 'Wo schlafen wir?' : 'Wie wär’s hiermit?';
   document.getElementById('sheetSub').textContent = (k==='hotel' ? 'Mit eigenem Bad & Parkplatz' : 'Alles vegan-freundlich 🌱')+' · Nächste zuerst, ab '+ref.name;
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(({pl,d})=>{
     const b=document.createElement('div'); b.className='place';
-    b.innerHTML=`<button class="pick"><b>${pl.n}</b><span>${pl.a}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
+    b.innerHTML=`<button class="pick">${pl.tip?'<i class="tipb">⭐ Unser Tipp</i>':''}<b>${pl.n}</b><span>${pl.a}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
     b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b,k);
     b.querySelector('.pick').onclick=()=>{ entry.place=pl; save(); closeSheet(); renderAll(); };
     o.appendChild(b);
