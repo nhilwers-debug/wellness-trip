@@ -140,6 +140,9 @@ section{margin-top:44px}
 .obody b{display:block;font-size:16px}.obody small{color:var(--sub);font-size:13px}
 .otodo{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}.otodo input{width:20px;height:20px;accent-color:#1d1d1f}
 .otodo a{color:#1d1d1f;font-weight:600}.oleg{font-size:13px;color:var(--sub);padding:2px 0 2px 62px}.oleg a{color:var(--sub)}
+.oprice{font-size:13px;font-weight:600;color:#1d1d1f;margin-top:6px}
+.ogate{text-align:center;padding-top:15vh}.olock{font-size:44px}.ogate input{display:block;margin:18px auto 12px;width:200px;font-size:28px;letter-spacing:.4em;text-align:center;padding:12px;border-radius:14px;border:1px solid #D9CFC6;background:#fff}
+.ogate .btn2{max-width:200px;margin:0 auto}.oerr{color:#C0392B;font-size:14px;min-height:20px}
 .otip{margin-top:16px;font-size:14px;background:#F3EDE6;border-radius:14px;padding:12px 14px}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -832,7 +835,28 @@ const TODO={
   puzzle:['📞 Tisch reservieren','https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/'],
   kino:['🎬 Film & Kino aussuchen','https://www.google.com/search?q=Kino+Hamburg+Programm+30.01.2027']
 };
-function showOrga(p0){
+
+const SECRET={"s": "16fX3RrcQWtomt1Ap0Rh/g==", "i": "X3ERUUb18r7Ud+WR", "c": "nLIk87OEXccMPKpJlwsarg818HWg+LUJ5Bu6ZaPqZUy7YZDsZW5taUR6ap/AIDZMoVmX2M4KCwYupLLt7mtgMbl7Wwl1KHYcbZuAaW2hkMG2PSmHm/sAH4DpvmdWkliiKc02w1/Sb4GEUy79zYINJU5FoEwBreAlp4GJVHQfZ8vBCqzfLWCG9U20aluSZ8ji+NPvWKiFHZj0vIS0JP04EcMTPE8sWctZbiaTj5uDL3d4VGH08FnT55TqyX+hR0P1f5SKZYi58yROT0huo426Xmc3wNRKGaM0LprHLqWc/pb7rHaxm9GpIi/QnY/gYhCPA2iXAH7mxiBpaT40Q8C2Lvy4NTN9uWzwXjCMNoNSbkjlOlWBjeOSO31gmS5yYzBJH5aOF6UvsSt8MrqNITcD1OXGqyNo8KgoeFUTPbEFJjqO1aseqNGC5LaAYT9RKzJLWA6VrNnwEd/ZhB596xbl8apx0NcvfKR44QqKTJO8m0JZtdmWtiUchN624bTtXvw3x3M/5CDkc1uJoQx1IxqbPMf8cE7BA0Nl9j6MLPleWP2GsbN0YMU8J0O8fkkrrGpTtE9HTdx582FIq6yLoLWgUbgMTW7eNQmyMZ3mK6W2LKe7h9HYX4hvZD0I72R+9iu8nJ/tg3MiU/7+HhC6jSLQ+KmW4wOQLU7dltiO0Ds1bq4A"};
+async function unlock(pw){
+  const d=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(SECRET.s),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(SECRET.i)},key,d(SECRET.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function orgaGate(p0){
+  const o=document.createElement('div'); o.className='orga';
+  o.innerHTML=`<div class="obox ogate"><div class="olock">🔒</div><h2>Nur für Nico</h2><p class="lead" style="font-size:15px">Passwort eingeben</p>
+    <input id="opw" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button id="ogo" class="btn2 dark">Öffnen</button><p id="oerr" class="oerr"></p></div>`;
+  document.body.appendChild(o);
+  const go=async()=>{ const pw=o.querySelector('#opw').value.trim();
+    try{ const pr=await unlock(pw); try{sessionStorage.setItem('wt-pw',pw);}catch(e){} o.remove(); showOrga(p0,pr); }
+    catch(e){ o.querySelector('#oerr').textContent='Falsches Passwort'; o.querySelector('#opw').value=''; } };
+  o.querySelector('#ogo').onclick=go; o.querySelector('#opw').onkeydown=e=>{ if(e.key==='Enter') go(); };
+  let saved=null; try{saved=sessionStorage.getItem('wt-pw');}catch(e){}
+  if(saved){ o.querySelector('#opw').value=saved; go(); } else setTimeout(()=>o.querySelector('#opw').focus(),100);
+}
+function showOrga(p0,PR={}){
   plan=p0; const S=schedule();
   const ck=JSON.parse(localStorage.getItem('wt-orga-ck')||'{}');
   const rows=plan.map((p,i)=>{
@@ -846,7 +870,7 @@ function showOrga(p0){
     const key=p.id+':'+name;
     return leg+`<div class="orow"><div class="otime">${hm(S[i].start)}</div><div class="obody"><b>${a.em} ${name}</b>
       <small>${p.place?a.t+' · '+p.place.a:(g?g.a:'')}${FIX[p.id]?' · feste Uhrzeit':''}</small>
-      ${todo?`<label class="otodo"><input type="checkbox" data-k="${key}" ${ck[key]?'checked':''}> <a href="${todo[1]}" target="_blank">${todo[0]}</a></label>`:''}</div></div>`;
+      ${PR[p.id]||(p.place&&PR[p.place.n])?`<div class="oprice">💶 ${PR[p.id]||PR[p.place.n]}</div>`:''}${todo?`<label class="otodo"><input type="checkbox" data-k="${key}" ${ck[key]?'checked':''}> <a href="${todo[1]}" target="_blank">${todo[0]}</a></label>`:''}</div></div>`;
   }).join('');
   const o=document.createElement('div'); o.className='orga';
   o.innerHTML=`<div class="obox"><p class="eyebrow">Nur für Nico 🤫</p><h2>Ihr Plan für den 30.01.</h2>
@@ -861,7 +885,7 @@ document.getElementById('send').onclick=async()=>{
   if (navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name==='AbortError') return; } }
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 };
-{ const op=orgaFromHash(); if(op) showOrga(op); }
+{ const op=orgaFromHash(); if(op) orgaGate(op); }
 </script>
 </body>
 </html>
