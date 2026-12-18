@@ -67,6 +67,7 @@ section{margin-top:44px}
 .day{padding:10px;min-height:120px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 12px;margin:6px 0;border-radius:16px;background:#fff;
   box-shadow:0 1px 2px rgba(0,0,0,.05);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.reset{display:block;margin:10px auto 2px;border:0;background:none;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .leg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 -2px 30px;padding:4px 0 4px 18px;border-left:2px dashed #D9CFC6;font-size:13px;color:var(--sub)}
 .leg .lb{border:0;background:rgba(255,255,255,.7);border-radius:999px;padding:6px 10px 6px 12px;font:inherit;font-size:13px;color:#1d1d1f;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .leg .lb i{font-family:Georgia,serif;font-weight:700;font-size:11px;width:18px;height:18px;border-radius:50%;border:1px solid #C9BFB5;display:grid;place-items:center;color:var(--sub)}
@@ -533,6 +534,11 @@ function renderDay(){
     }
     dayEl.appendChild(el);
   });
+  if (plan.length > 1){
+    const r=document.createElement('button'); r.className='reset'; r.textContent='Alles zurücksetzen';
+    r.onclick=()=>{ if(confirm('Deinen Tag wirklich leeren?')){ plan=[{id:'spa'}]; save(); renderAll(); } };
+    dayEl.appendChild(r);
+  }
   if (plan.length === 1){
     const e = document.createElement('div'); e.className='empty';
     e.textContent = 'Hier landet, was du dir aussuchst.';
