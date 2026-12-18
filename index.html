@@ -314,7 +314,10 @@ const PLACES = {
       {n:'Maquis',a:'Altona',d:'Kleines Menü, komplett vegan möglich',ll:[53.55141,9.94894]},
       {n:'Heimatjuwel',a:'Eimsbüttel',d:'Rein vegetarisches Menü',ll:[53.58013,9.9477]},
       {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, schön für den Abend',ll:[53.57606,9.95338]},
-      {n:'The Vegan Eagle',a:'Langenhorn',d:'Komplett vegan, mit Anspruch',ll:[53.64451,10.01236]}]
+      {n:'The Vegan Eagle',a:'Langenhorn',d:'Komplett vegan, mit Anspruch',ll:[53.64451,10.01236]}],
+  hotel:[{n:'B&B Hotel Hamburg-Harburg',a:'Harburg',d:'Zu Fuß zum Spa · 🅿️ Parkplatz · 8,6/10',ll:[53.46204,9.98662],web:'https://www.hotel-bb.com/de/hotel/hamburg-harburg'},
+         {n:'B&B Hotel Hamburg-Altona',a:'Ottensen',d:'Viele Cafés um die Ecke · 🅿️ Parkplatz · 8,6/10',ll:[53.56328,9.92989],web:'https://www.hotel-bb.com/de/hotel/hamburg-altona'},
+         {n:'Premier Inn City Berliner Tor',a:'Hamburg-Mitte',d:'Nah an der Innenstadt · 🅿️ Parkplatz · 8,1/10',ll:[53.55144,10.03185],web:'https://www.premierinn.com/de/de/hotels/deutschland/hamburg/hamburg/hamburg-city-berliner-tor.html'}]
 };
 const IDEAS = {
   'Essen':[
@@ -338,6 +341,9 @@ const IDEAS = {
     {id:'shopping',em:'🛍️',t:'Bummeln in der Innenstadt',s:'Ein bisschen stöbern'},
     {id:'kino',em:'🎬',t:'Kino',s:'Popcorn inklusive'},
     {id:'couch',em:'🛋️',t:'Heim & Couch',s:'Zuhause weiterkuscheln'}
+  ],
+  'Übernachten':[
+    {id:'hotel',em:'🛏️',t:'Eine Nacht in Hamburg',s:'Und morgens nochmal los',food:'hotel'}
   ]
 };
 const ALL = Object.values(IDEAS).flat();
@@ -356,7 +362,8 @@ const INFO = {
   fruehstueck:{txt:'Gemütlich und vegan in den Tag starten.'},
   mittag:{txt:'Nach dem Spa haben wir bestimmt Hunger. Du suchst aus, worauf du Lust hast.'},
   kaffee:{txt:'Ein Stück vegane Torte und ein Kaffee.'},
-  abend:{txt:'Den Tag schön ausklingen lassen.'}
+  abend:{txt:'Den Tag schön ausklingen lassen.'},
+  hotel:{txt:'Nicht heimfahren, sondern einfach in Hamburg bleiben. Am Sonntag gemütlich frühstücken und noch eine Runde drehen.'}
 };
 const wikiCache={};
 async function wiki(title){
@@ -528,8 +535,8 @@ function refStop(entry){
 function showPlaces(entry,a,k){
   const ref=refStop(entry);
   const list=(PLACES[k]||[]).map(pl=>({pl,d:km(ref.ll,pl.ll)})).sort((x,y)=>x.d-y.d);
-  document.getElementById('sheetTitle').textContent = 'Wie wär’s hiermit?';
-  document.getElementById('sheetSub').textContent = 'Alles vegan-freundlich 🌱 · Nächste zuerst, ab '+ref.name;
+  document.getElementById('sheetTitle').textContent = k==='hotel' ? 'Wo schlafen wir?' : 'Wie wär’s hiermit?';
+  document.getElementById('sheetSub').textContent = (k==='hotel' ? 'Mit eigenem Bad & Parkplatz' : 'Alles vegan-freundlich 🌱')+' · Nächste zuerst, ab '+ref.name;
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(({pl,d})=>{
     const b=document.createElement('div'); b.className='place';
@@ -546,20 +553,20 @@ function showPlaces(entry,a,k){
 const KIMG={it:'Pizza',as:'Curry',bu:'Hamburger',br:'Pfannkuchen',cafe:'Torte',fe:'Risotto'};
 function openPlaceInfo(pl,entry,fromEl,k){
   const r=fromEl.getBoundingClientRect();
-  const web='https://www.google.com/search?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
+  const web=pl.web||('https://www.google.com/search?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a));
   const photos='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
   flipWrap.innerHTML=`<div class="fcard" style="--x:${r.left}px;--y:${r.top}px;--w:${r.width}px;--h:${r.height}px">
-    <div class="face front"><div class="em big">🍽️</div><b>${pl.n}</b></div>
+    <div class="face front"><div class="em big">${k==='hotel'?'🛏️':'🍽️'}</div><b>${pl.n}</b></div>
     <div class="face back">
       <button class="fclose" aria-label="Schließen">×</button>
-      <div class="fimg small"><span>🌱</span></div>
+      <div class="fimg small"><span>${k==='hotel'?'🛏️':'🌱'}</span></div>
       <div class="fbody">
         <h3>${pl.n}</h3>
         <p class="fsub">${pl.a}</p>
-        <p class="ftxt">${pl.d}.</p>
+        <p class="ftxt">${pl.d}</p>
         <div class="fbtns">
           <button class="fb dark" id="fpick">Das nehmen wir</button>
-          <a class="fb" href="${photos}" target="_blank" rel="noopener">📸 Fotos vom Lokal ansehen</a>
+          <a class="fb" href="${photos}" target="_blank" rel="noopener">📸 Fotos ${k==='hotel'?'vom Hotel':'vom Lokal'} ansehen</a>
           <a class="fb" href="${web}" target="_blank" rel="noopener">🌐 Website</a>
         </div>
       </div>
