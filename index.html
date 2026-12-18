@@ -89,6 +89,7 @@ section{margin-top:44px}
 .chip:active{transform:scale(.97)}
 .chip .em{font-size:26px}
 .chip b{font-size:15px;font-weight:600;line-height:1.25}
+.chip .pd{font-style:normal;font-size:11px;font-weight:600;color:#1d1d1f;background:rgba(0,0,0,.05);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .chip span{font-size:13px;color:var(--sub);line-height:1.3}
 .chip .plus{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px}
 .chip.added{opacity:.45}
@@ -293,30 +294,31 @@ const PLACES = {
       {n:'Mama Trattoria',a:'HafenCity',d:'Pasta & Pizza, Veganes gekennzeichnet',ll:[53.54295,9.99389]},
       {n:'ÜberQuell',a:'Fischmarkt',d:'Pizza & Craft-Bier direkt an der Elbe',ll:[53.54629,9.95844]},
       {n:'L’Osteria',a:'Harburg',d:'Riesige Pizza, jede auch mit veganem Käse',ll:[53.46175,9.97955]}],
-  as:[{n:'Buddha Kitchen',a:'Harburg',d:'Rein vegan, beliebt in Harburg',ll:[53.46154,9.97871]},
-      {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegane Asian Fusion, kleine Bowls',ll:[53.57606,9.95338]},
-      {n:'Ta Vegan House',a:'Neustadt',d:'Vegan vietnamesisch',ll:[53.5454,9.9754]},
-      {n:'Chay Vegan',a:'Altstadt',d:'Vegan vietnamesisch, mitten in der City',ll:[53.55258,10.00204]},
-      {n:'Bodhi Vegan Living',a:'St. Georg',d:'Vegan an der Langen Reihe',ll:[53.55871,10.01272]}],
-  bu:[{n:'Happenpappen',a:'St. Pauli',d:'Vollwertig vegan, hausgemachte Saucen',ll:[53.55745,9.97038]},
-      {n:'BETR Burgers',a:'St. Pauli',d:'Komplett veganer Burgerladen',ll:[53.55131,9.96268]},
-      {n:'Vincent Vegan',a:'St. Georg',d:'Vegane Burger am Hauptbahnhof',ll:[53.55227,10.00613]},
+  as:[{n:'Buddha Kitchen',veg:1,a:'Harburg',d:'Rein vegan, beliebt in Harburg',ll:[53.46154,9.97871]},
+      {n:'Citta Vegan House',veg:1,a:'Eimsbüttel',d:'Vegane Asian Fusion, kleine Bowls',ll:[53.57606,9.95338]},
+      {n:'Ta Vegan House',veg:1,a:'Neustadt',d:'Vegan vietnamesisch',ll:[53.5454,9.9754]},
+      {n:'Chay Vegan',veg:1,a:'Altstadt',d:'Vegan vietnamesisch, mitten in der City',ll:[53.55258,10.00204]},
+      {n:'Bodhi Vegan Living',veg:1,a:'St. Georg',d:'Vegan an der Langen Reihe',ll:[53.55871,10.01272]}],
+  bu:[{n:'Happenpappen',veg:1,a:'St. Pauli',d:'Vollwertig vegan, hausgemachte Saucen',ll:[53.55745,9.97038]},
+      {n:'BETR Burgers',veg:1,a:'St. Pauli',d:'Komplett veganer Burgerladen',ll:[53.55131,9.96268]},
+      {n:'Vincent Vegan',veg:1,a:'St. Georg',d:'Vegane Burger am Hauptbahnhof',ll:[53.55227,10.00613]},
       {n:'Peter Pane',a:'Neustadt',d:'Viele vegane Burger',ll:[53.55132,9.98748]},
       {n:'Hans im Glück',a:'Harburg',d:'Mehrere vegane Burger, nah am Spa',ll:[53.46448,9.97855]}],
-  br:[{n:'Good One Café',a:'Schanze',d:'Rein vegan, der Brunch-Liebling',ll:[53.55847,9.96692]},
-      {n:'Mamalicious',a:'Schanze',d:'Pancake-Türme & veganes „Rührei“',ll:[53.56372,9.95957]},
+  br:[{n:'Good One Café',veg:1,a:'Schanze',d:'Rein vegan, der Brunch-Liebling',ll:[53.55847,9.96692]},
+      {n:'Mamalicious',veg:1,a:'Schanze',d:'Pancake-Türme & veganes „Rührei“',ll:[53.56372,9.95957]},
       {n:'Café Miller',a:'St. Pauli',d:'Vegan mit St.-Pauli-Charme',ll:[53.55205,9.9652]},
       {n:'Deathpresso',a:'Schanze',d:'Kleines Café, fast alles vegan',ll:[53.55888,9.96361]},
       {n:'Vintage Café',a:'Harburg',d:'Hafermilch & veganes Avocado-Sandwich',ll:[53.46388,9.98312]}],
   cafe:[{n:'Café Beerental',a:'Harburg',d:'Ruhig gelegen, immer vegane Torte',ll:[53.44907,9.95289]},
-        {n:'Manos Vegan Cake',a:'Ottensen',d:'Alles vegan: Kuchen & Torten',ll:[53.55448,9.93074]},
+        {n:'Manos Vegan Cake',veg:1,a:'Ottensen',d:'Alles vegan: Kuchen & Torten',ll:[53.55448,9.93074]},
         {n:'Vintage Café',a:'Harburg',d:'Gemütlich, gleich beim Hotel',ll:[53.46388,9.98312]},
-        {n:'Kjeks',a:'Schanze',d:'Vegane Cookies, Donuts & Kuchen',ll:[53.56247,9.96556]},
-        {n:'Deathpresso',a:'Schanze',d:'Vegane Cheesecakes',ll:[53.55888,9.96361]}],
+        {n:'Kjeks',veg:1,a:'Schanze',d:'Vegane Cookies, Donuts & Kuchen',ll:[53.56247,9.96556]},
+        {n:'Deathpresso',a:'Schanze',d:'Vegane Cheesecakes',ll:[53.55888,9.96361]},
+        {n:'Café Koppel',a:'St. Georg',d:'Vegetarisch, versteckt im Hinterhof',ll:[53.5574,10.0136],veg:2}],
   fe:[{n:'Heritage',a:'An der Alster',d:'Ganz oben, mit Blick über die Alster',ll:[53.55853,10.00803]},
       {n:'Maquis',a:'Altona',d:'Kleines Menü, komplett vegan möglich',ll:[53.55141,9.94894]},
-      {n:'Heimatjuwel',a:'Eimsbüttel',d:'Rein vegetarisches Menü',ll:[53.58013,9.9477]},
-      {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, schön für den Abend',ll:[53.57606,9.95338]},
+      {n:'Heimatjuwel',veg:2,a:'Eimsbüttel',d:'Rein vegetarisches Menü',ll:[53.58013,9.9477]},
+      {n:'Citta Vegan House',veg:1,a:'Eimsbüttel',d:'Vegan, schön für den Abend',ll:[53.57606,9.95338]},
       {n:'Leuchtturm',a:'Harburg',d:'Am Außenmühlenteich, mit veganen Gerichten',ll:[53.45074,9.98098]}],
   hotel:[{n:'B&B Hotel Hamburg-Harburg',a:'Harburg',tip:true,d:'Zu Fuß zum Spa · 🅿️ Parkplatz · 8,6/10',ll:[53.46204,9.98662],web:'https://www.hotel-bb.com/de/hotel/hamburg-harburg'},
          {n:'B&B Hotel Hamburg-Altona',a:'Ottensen',d:'Viele Cafés um die Ecke · 🅿️ Parkplatz · 8,6/10',ll:[53.56328,9.92989],web:'https://www.hotel-bb.com/de/hotel/hamburg-altona'},
@@ -332,13 +334,15 @@ const IDEAS = {
   'Draußen':[
     {id:'alster',em:'🚶‍♀️',t:'Spaziergang an der Alster',s:'Frische Luft nach der Sauna'},
     {id:'elbstrand',em:'🌊',t:'Elbstrand Övelgönne',s:'Schiffe gucken'},
-    {id:'planten',em:'🌿',t:'Planten un Blomen',s:'Grüne Ruhe mitten in der Stadt'}
+    {id:'planten',em:'🌿',t:'Planten un Blomen',s:'Grüne Ruhe mitten in der Stadt'},
+    {id:'muehlenteich',em:'🦆',t:'Außenmühlenteich',s:'Kleine Runde ums Wasser, direkt beim Spa'}
   ],
   'Sehenswert':[
     {id:'elphi',em:'🎶',t:'Elbphilharmonie Plaza',s:'Blick über den Hafen'},
     {id:'speicher',em:'🧱',t:'Speicherstadt',s:'Backstein & Kanäle'},
     {id:'wunderland',em:'🚂',t:'Miniatur Wunderland',s:'Klein, aber riesig'},
-    {id:'landungs',em:'⚓️',t:'Landungsbrücken & Elbtunnel',s:'Hamburg-Klassiker'}
+    {id:'landungs',em:'⚓️',t:'Landungsbrücken & Elbtunnel',s:'Hamburg-Klassiker'},
+    {id:'binnenhafen',em:'⛵️',t:'Harburger Binnenhafen',s:'Alte Speicher & Schlossinsel'}
   ],
   'Entspannt':[
     {id:'shopping',em:'🛍️',t:'Bummeln in der Innenstadt',s:'Ein bisschen stöbern'},
@@ -353,6 +357,8 @@ const ALL = Object.values(IDEAS).flat();
 const INFO = {
   spa:{wiki:null,img:null,txt:'Zwei Stunden nur wir zwei: Sauna, Whirlpool, Regendusche und eine Lounge zum Rumliegen. Licht, Musik und Saunaduft suchen wir uns selbst aus.',map:null},
   alster:{wiki:'Außenalster',map:'Außenalster Hamburg'},
+  muehlenteich:{wiki:'Außenmühlenteich',map:'Außenmühlenteich Hamburg'},
+  binnenhafen:{wiki:'Harburger Binnenhafen',map:'Harburger Binnenhafen'},
   elbstrand:{wiki:'Övelgönne',map:'Elbstrand Övelgönne Hamburg'},
   planten:{wiki:'Planten un Blomen',map:'Planten un Blomen Hamburg'},
   elphi:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de',map:'Elbphilharmonie Hamburg'},
@@ -418,12 +424,19 @@ function renderTabs(){
   });
 }
 const poolEl = document.getElementById('pool');
+function lastStop(){
+  for(let j=plan.length-1;j>=0;j--){ const g=stopGeo(plan[j]); if(g) return g.ll; }
+  return [GEO.spa[0],GEO.spa[1]];
+}
 function renderPool(){
   poolEl.innerHTML='';
-  IDEAS[tab].forEach(a=>{
+  const ref=lastStop();
+  const items=IDEAS[tab].map((a,i)=>({a,i,d:GEO[a.id]?km(ref,[GEO[a.id][0],GEO[a.id][1]]):null}))
+    .sort((x,y)=>(x.d==null)-(y.d==null)||(x.d!=null?x.d-y.d:x.i-y.i));
+  items.forEach(({a,d})=>{
     const added = plan.some(p=>p.id===a.id);
     const b=document.createElement('button'); b.className='chip'+(added?' added':''); b.dataset.id=a.id;
-    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b><span>${a.s}</span><div class="plus">${added?'✓':'+'}</div><div class="info" role="button" tabindex="0" aria-label="Infos zu ${a.t}">i</div>`;
+    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b><span>${a.s}</span>${d!=null&&!added?`<em class="pd">📍 ${fmtDist(d)}</em>`:''}<div class="plus">${added?'✓':'+'}</div>${a.food?'':`<div class="info" role="button" tabindex="0" aria-label="Infos zu ${a.t}">i</div>`}`;
     b.onclick=(e)=>{ if(e.target.closest('.info')){ e.stopPropagation(); return openInfo(a.id,b); } if(!added) add(a.id); };
     poolEl.appendChild(b);
   });
@@ -431,7 +444,7 @@ function renderPool(){
 
 // ---------- Karte ----------
 const GEO = {
-  spa:[53.45669,9.98405,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
+  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
   planten:[53.56196,9.98133,'St. Pauli'], elphi:[53.54129,9.98421,'HafenCity'], speicher:[53.54401,9.98698,'HafenCity'],
   wunderland:[53.54382,9.98894,'HafenCity'], landungs:[53.54555,9.97037,'St. Pauli'], shopping:[53.55127,10.0019,'Innenstadt']
 };
@@ -507,12 +520,16 @@ function add(id, index){
   const a = find(id); if(!a || plan.some(p=>p.id===id)) return;
   const entry = {id};
   const at = index==null ? plan.length : index;
+  if (a.food){ entry._at=at; renderAll(); return askFood(entry, a); }
   plan.splice(at,0,entry); save(); renderAll();
-  if (a.food) askFood(entry, a);
 }
 
 const sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
 function maps(pl){ return 'https://maps.apple.com/?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a); }
+function commit(entry){
+  if(!plan.includes(entry)){ const at=Math.min(entry._at??plan.length,plan.length); delete entry._at; plan.splice(at,0,entry); }
+  save();
+}
 function askFood(entry,a){
   if (a.food!=='pick') return showPlaces(entry,a,a.food);
   document.getElementById('sheetTitle').textContent = a.t+': worauf hast du Lust?';
@@ -522,7 +539,7 @@ function askFood(entry,a){
     const b=document.createElement('button'); b.className='opt';
     b.innerHTML=`<span class="em">${f.em}</span>${f.t}`;
     b.onclick=()=>{
-      entry.food=f.id; save();
+      entry.food=f.id;
       let k=f.id; if(k==='su'){ const ks=Object.keys(PLACES).filter(x=>x!=='cafe'); k=ks[Math.floor(Math.random()*ks.length)]; }
       showPlaces(entry,a,k);
     };
@@ -532,24 +549,24 @@ function askFood(entry,a){
 }
 function refStop(entry){
   const i=plan.indexOf(entry);
-  for(let j=(i<0?plan.length:i)-1;j>=0;j--){ const g=stopGeo(plan[j]); if(g) return {ll:g.ll,name:g.t||find(plan[j].id).t}; }
+  for(let j=(i<0?(entry._at??plan.length):i)-1;j>=0;j--){ const g=stopGeo(plan[j]); if(g) return {ll:g.ll,name:g.t||find(plan[j].id).t}; }
   return {ll:[GEO.spa[0],GEO.spa[1]],name:'Private Spa'};
 }
 function showPlaces(entry,a,k){
   const ref=refStop(entry);
   const list=(PLACES[k]||[]).map(pl=>({pl,d:km(ref.ll,pl.ll)})).sort((x,y)=>(y.pl.tip?1:0)-(x.pl.tip?1:0)||x.d-y.d);
   document.getElementById('sheetTitle').textContent = k==='hotel' ? 'Wo schlafen wir?' : 'Wie wär’s hiermit?';
-  document.getElementById('sheetSub').textContent = (k==='hotel' ? 'Mit eigenem Bad & Parkplatz' : 'Alles vegan-freundlich 🌱')+' · Nächste zuerst, ab '+ref.name;
+  document.getElementById('sheetSub').textContent = (k==='hotel' ? 'Mit eigenem Bad & Parkplatz' : 'Vegan & vegetarisch')+' · Nächste zuerst, ab '+ref.name;
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(({pl,d})=>{
     const b=document.createElement('div'); b.className='place';
-    b.innerHTML=`<button class="pick">${pl.tip?'<i class="tipb">⭐ Unser Tipp</i>':''}<b>${pl.n}</b><span>${pl.a}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
+    b.innerHTML=`<button class="pick">${pl.tip?'<i class="tipb">⭐ Unser Tipp</i>':''}<b>${pl.n}</b><span>${pl.a}${pl.veg===1?' · 🌱 rein vegan':pl.veg===2?' · 🥕 vegetarisch':' · 🌱 vegane Optionen'}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
     b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b,k);
-    b.querySelector('.pick').onclick=()=>{ entry.place=pl; save(); closeSheet(); renderAll(); };
+    b.querySelector('.pick').onclick=()=>{ entry.place=pl; commit(entry); closeSheet(); renderAll(); };
     o.appendChild(b);
   });
   const skip=document.createElement('button'); skip.className='opt skip'; skip.textContent='Entscheiden wir spontan';
-  skip.onclick=()=>{ closeSheet(); renderAll(); }; o.appendChild(skip);
+  skip.onclick=()=>{ commit(entry); closeSheet(); renderAll(); }; o.appendChild(skip);
   openSheet();
 }
 
@@ -580,7 +597,7 @@ function openPlaceInfo(pl,entry,fromEl,k){
   const close=(cb)=>{ card.classList.remove('open'); setTimeout(()=>{flipWrap.classList.remove('on'); flipWrap.innerHTML=''; if(cb) cb();}, reduce?0:650); };
   flipWrap.querySelector('.fclose').onclick=()=>close();
   flipWrap.onclick=(e)=>{ if(e.target===flipWrap) close(); };
-  flipWrap.querySelector('#fpick').onclick=()=>close(()=>{ entry.place=pl; save(); closeSheet(); renderAll(); });
+  flipWrap.querySelector('#fpick').onclick=()=>close(()=>{ entry.place=pl; commit(entry); closeSheet(); renderAll(); });
 }
 function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
 function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
