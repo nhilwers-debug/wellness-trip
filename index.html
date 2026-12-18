@@ -108,9 +108,9 @@ section{margin-top:44px}
 .fcard.open .front{transform:rotateY(-180deg)}
 .fcard.open .back{transform:rotateY(0)}
 .fclose{position:sticky;top:12px;margin:12px 12px -56px auto;display:block;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.fimg{height:240px;background:linear-gradient(135deg,#EAD6C6,#E4E3DA);display:grid;place-items:center;position:relative}
+.fimg{height:220px;flex:none;background:linear-gradient(135deg,#EAD6C6,#E4E3DA);display:grid;place-items:center;position:relative;overflow:hidden}
 .fimg span{font-size:72px}
-.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fimg small{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .fbody{padding:20px 22px 26px}
 .fbody h3{font-size:26px;letter-spacing:-.02em;margin:0 0 2px}
@@ -119,6 +119,8 @@ section{margin-top:44px}
 .fbtns{display:flex;flex-direction:column;gap:10px}
 .fb{display:block;text-align:center;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:600;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .fb.dark{background:var(--ink);color:#fff}
+.fimg.small{height:120px}
+.fimg.small span{font-size:52px}
 /* cta */
 .cta{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(to top,var(--bg) 60%,rgba(245,241,236,0));z-index:10}
@@ -389,19 +391,20 @@ const KIMG={it:'Pizza',as:'Curry',bu:'Hamburger',br:'Pfannkuchen',cafe:'Torte',f
 function openPlaceInfo(pl,entry,fromEl,k){
   const r=fromEl.getBoundingClientRect();
   const web='https://www.google.com/search?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
+  const photos='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
   flipWrap.innerHTML=`<div class="fcard" style="--x:${r.left}px;--y:${r.top}px;--w:${r.width}px;--h:${r.height}px">
     <div class="face front"><div class="em big">🍽️</div><b>${pl.n}</b></div>
     <div class="face back">
       <button class="fclose" aria-label="Schließen">×</button>
-      <div class="fimg" id="pimg"><span>🌱</span></div>
+      <div class="fimg small"><span>🌱</span></div>
       <div class="fbody">
         <h3>${pl.n}</h3>
         <p class="fsub">${pl.a}${pl.near?' · nah am Spa':''}</p>
         <p class="ftxt">${pl.d}.</p>
         <div class="fbtns">
           <button class="fb dark" id="fpick">Das nehmen wir</button>
-          <a class="fb" href="${web}" target="_blank" rel="noopener">🌐 Website & Bilder</a>
-          <a class="fb" href="${maps(pl)}" target="_blank" rel="noopener">📍 In Karten öffnen</a>
+          <a class="fb" href="${photos}" target="_blank" rel="noopener">📸 Fotos vom Lokal ansehen</a>
+          <a class="fb" href="${web}" target="_blank" rel="noopener">🌐 Website</a>
         </div>
       </div>
     </div></div>`;
@@ -411,7 +414,6 @@ function openPlaceInfo(pl,entry,fromEl,k){
   const close=(cb)=>{ card.classList.remove('open'); setTimeout(()=>{flipWrap.classList.remove('on'); flipWrap.innerHTML=''; if(cb) cb();}, reduce?0:650); };
   flipWrap.querySelector('.fclose').onclick=()=>close();
   flipWrap.onclick=(e)=>{ if(e.target===flipWrap) close(); };
-  if(KIMG[k]) wiki(KIMG[k]).then(j=>{ const im=flipWrap.querySelector('#pimg'); const src=j&&((j.originalimage&&j.originalimage.source)||(j.thumbnail&&j.thumbnail.source)); if(im&&src) im.innerHTML=`<img src="${src}" alt=""><small>Symbolbild · Wikipedia</small>`; });
   flipWrap.querySelector('#fpick').onclick=()=>close(()=>{ entry.place=pl; save(); closeSheet(); renderAll(); });
 }
 function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
