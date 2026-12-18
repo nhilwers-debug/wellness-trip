@@ -92,6 +92,33 @@ section{margin-top:44px}
 .place a{width:52px;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .opt.skip{grid-column:1/-1;background:transparent;box-shadow:none;color:var(--sub);font-size:15px}
 .sheet{max-height:85vh;overflow-y:auto}
+.chip .info{position:absolute;bottom:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #C9BFB5;color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:600;font-style:italic;font-family:Georgia,serif;background:rgba(255,255,255,.8)}
+.item .t{cursor:pointer}
+.flip{position:fixed;inset:0;z-index:40;display:none;background:rgba(30,22,16,0);transition:background .5s}
+.flip.on{display:block}
+.flip:has(.open){background:rgba(30,22,16,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fcard{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);perspective:1400px;
+  transition:left .6s cubic-bezier(.2,.9,.25,1),top .6s cubic-bezier(.2,.9,.25,1),width .6s cubic-bezier(.2,.9,.25,1),height .6s cubic-bezier(.2,.9,.25,1)}
+.fcard.open{left:max(16px,calc(50% - 300px));top:max(40px,8vh);width:min(calc(100% - 32px),600px);height:min(80vh,680px)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .6s cubic-bezier(.2,.9,.25,1);box-shadow:0 20px 60px rgba(30,20,10,.25);overflow:hidden}
+.front{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:17px;text-align:center;padding:12px}
+.front .big{font-size:40px}
+.back{background:#FBF9F7;transform:rotateY(180deg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fcard.open .front{transform:rotateY(-180deg)}
+.fcard.open .back{transform:rotateY(0)}
+.fclose{position:sticky;top:12px;margin:12px 12px -56px auto;display:block;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.fimg{height:240px;background:linear-gradient(135deg,#EAD6C6,#E4E3DA);display:grid;place-items:center;position:relative}
+.fimg span{font-size:72px}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fimg small{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fbody{padding:20px 22px 26px}
+.fbody h3{font-size:26px;letter-spacing:-.02em;margin:0 0 2px}
+.fsub{color:var(--accent);font-weight:500;margin:0 0 12px}
+.ftxt{font-size:16px;line-height:1.55;color:#3A332E;margin:0 0 20px}
+.fbtns{display:flex;flex-direction:column;gap:10px}
+.fb{display:block;text-align:center;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:600;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.fb.dark{background:var(--ink);color:#fff}
 /* cta */
 .cta{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(to top,var(--bg) 60%,rgba(245,241,236,0));z-index:10}
@@ -160,6 +187,7 @@ footer b{color:var(--ink)}
 
 <div class="cta"><button id="reserve">Meinen Tag reservieren</button></div>
 
+<div class="flip" id="flip"></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="knob"></div>
@@ -236,6 +264,32 @@ const IDEAS = {
   ]
 };
 const ALL = Object.values(IDEAS).flat();
+const INFO = {
+  spa:{wiki:null,img:null,txt:'Eure eigene Suite: Sauna, Massage-Whirlpool, Regendusche und Lounge. Licht, Musik und Saunaduft stellt ihr selbst ein, Snacks kommen kontaktlos durch eine Durchreiche.',web:'https://mywellness.de/standorte/hamburg-harburg/',map:'MyWellness Wilstorfer Straße 48 Hamburg'},
+  alster:{wiki:'Außenalster',map:'Außenalster Hamburg'},
+  elbstrand:{wiki:'Övelgönne',map:'Elbstrand Övelgönne Hamburg'},
+  planten:{wiki:'Planten un Blomen',map:'Planten un Blomen Hamburg'},
+  elphi:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de',map:'Elbphilharmonie Hamburg'},
+  speicher:{wiki:'Speicherstadt',map:'Speicherstadt Hamburg'},
+  wunderland:{wiki:'Miniatur Wunderland',web:'https://www.miniatur-wunderland.de',map:'Miniatur Wunderland Hamburg'},
+  landungs:{wiki:'St. Pauli-Landungsbrücken',map:'Landungsbrücken Hamburg'},
+  shopping:{wiki:'Mönckebergstraße',map:'Mönckebergstraße Hamburg'},
+  kino:{txt:'Popcorn, Decke im Kopf und ein guter Film. Was läuft, seht ihr kurz vorher.',map:'Kino Hamburg'},
+  couch:{txt:'Nach Sauna und Whirlpool einfach nach Hause, Tee, Decke, Serie. Auch ein Plan.'},
+  fruehstueck:{txt:'Vegane Brunch-Tipps: Good One Café, Mamalicious, Café Miller. Beim Hinzufügen kannst du eins auswählen.',img:null},
+  mittag:{txt:'Nach dem Spa hat man Hunger. Wähl beim Hinzufügen Italienisch, Asiatisch, Burger und mehr, alles vegan-freundlich.'},
+  kaffee:{txt:'Vegane Torten: Café Beerental (Harburg, nah am Spa) oder Manos Vegan Cake in Ottensen.'},
+  abend:{txt:'Zum Ausklang: z. B. The Vegan Eagle für gehobene vegane Küche oder entspannt asiatisch.'}
+};
+const wikiCache={};
+async function wiki(title){
+  if(wikiCache[title]) return wikiCache[title];
+  try{
+    const r=await fetch('https://de.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')));
+    const j=await r.json(); wikiCache[title]=j; return j;
+  }catch(e){ return null; }
+}
+
 const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'09:30 – 11:30 · fix',fixed:true};
 
 let plan = [];
@@ -257,6 +311,7 @@ function renderDay(){
     const sub = p.place ? p.place.n+' · '+p.place.a : (p.food ? foodName(p.food) : a.s);
     el.innerHTML = `<div class="em">${a.em}</div><div class="t"><b>${a.t}</b><span>${sub}</span></div>`+
       (a.fixed ? '' : `<button class="x" aria-label="${a.t} entfernen">×</button><div class="grip" aria-hidden="true">⋮⋮</div>`);
+    el.querySelector('.t').onclick=()=>openInfo(p.id,el);
     if(!a.fixed){
       el.querySelector('.x').onclick = () => { plan.splice(plan.findIndex(q=>q.id===p.id),1); save(); renderAll(); };
     }
@@ -281,8 +336,8 @@ function renderPool(){
   IDEAS[tab].forEach(a=>{
     const added = plan.some(p=>p.id===a.id);
     const b=document.createElement('button'); b.className='chip'+(added?' added':''); b.dataset.id=a.id;
-    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b><span>${a.s}</span><div class="plus">${added?'✓':'+'}</div>`;
-    b.onclick=()=>{ if(!added) add(a.id); };
+    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b><span>${a.s}</span><div class="plus">${added?'✓':'+'}</div><div class="info" role="button" tabindex="0" aria-label="Infos zu ${a.t}">i</div>`;
+    b.onclick=(e)=>{ if(e.target.closest('.info')){ e.stopPropagation(); return openInfo(a.id,b); } if(!added) add(a.id); };
     poolEl.appendChild(b);
   });
 }
@@ -333,6 +388,47 @@ function showPlaces(entry,a,k){
 function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
 function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
 scrim.onclick=closeSheet;
+
+
+const flipWrap=document.getElementById('flip');
+function openInfo(id,fromEl){
+  const a=find(id), inf=INFO[id]||{};
+  const added=plan.some(p=>p.id===id);
+  const r=fromEl.getBoundingClientRect();
+  flipWrap.innerHTML=`<div class="fcard" style="--x:${r.left}px;--y:${r.top}px;--w:${r.width}px;--h:${r.height}px">
+    <div class="face front"><div class="em big">${a.em}</div><b>${a.t}</b></div>
+    <div class="face back">
+      <button class="fclose" aria-label="Schließen">×</button>
+      <div class="fimg" id="fimg"><span>${a.em}</span></div>
+      <div class="fbody">
+        <h3>${a.em} ${a.t}</h3>
+        <p class="fsub">${a.s||''}</p>
+        <p class="ftxt" id="ftxt">${inf.txt||'Lädt …'}</p>
+        <div class="fbtns">
+          ${(!added && !a.fixed)?'<button class="fb dark" id="fadd">Zu meinem Tag hinzufügen</button>':''}
+          ${inf.web?`<a class="fb" href="${inf.web}" target="_blank" rel="noopener">🌐 Website ansehen</a>`:''}
+          ${inf.wiki?`<a class="fb" id="fwiki" href="https://de.wikipedia.org/wiki/${encodeURIComponent(inf.wiki.replace(/ /g,'_'))}" target="_blank" rel="noopener">📖 Mehr lesen</a>`:''}
+          ${inf.map?`<a class="fb" href="https://maps.apple.com/?q=${encodeURIComponent(inf.map)}" target="_blank" rel="noopener">📍 In Karten öffnen</a>`:''}
+        </div>
+      </div>
+    </div></div>`;
+  flipWrap.classList.add('on');
+  const card=flipWrap.querySelector('.fcard');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('open')));
+  const close=()=>{ card.classList.remove('open'); setTimeout(()=>{flipWrap.classList.remove('on'); flipWrap.innerHTML='';}, reduce?0:650); };
+  flipWrap.querySelector('.fclose').onclick=close;
+  flipWrap.onclick=(e)=>{ if(e.target===flipWrap) close(); };
+  const fa=flipWrap.querySelector('#fadd'); if(fa) fa.onclick=()=>{ close(); setTimeout(()=>add(id), reduce?0:500); };
+  if(inf.wiki){
+    wiki(inf.wiki).then(j=>{
+      if(!j||!j.extract){ const t=flipWrap.querySelector('#ftxt'); if(t&&!inf.txt) t.textContent='Tipp auf „Mehr lesen“ für alle Infos.'; return; }
+      const t=flipWrap.querySelector('#ftxt'); if(t && !inf.txt) t.textContent=j.extract||'';
+      const im=flipWrap.querySelector('#fimg'); const src=(j.originalimage&&j.originalimage.source)||(j.thumbnail&&j.thumbnail.source);
+      if(im && src){ im.innerHTML=`<img src="${src}" alt="${a.t}"><small>Foto: Wikipedia</small>`; }
+    });
+  } else if(!inf.txt){ flipWrap.querySelector('#ftxt').textContent=''; }
+}
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 renderTabs(); renderAll();
 
