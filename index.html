@@ -86,6 +86,12 @@ section{margin-top:44px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{border:0;padding:16px 12px;border-radius:16px;background:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--ink)}
 .opt .em{display:block;font-size:26px;margin-bottom:4px}
+.place{grid-column:1/-1;display:flex;gap:8px;align-items:stretch}
+.place .pick{flex:1;text-align:left;border:0;padding:14px 16px;border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:2px}
+.place .pick b{font-size:16px}.place .pick span{font-size:13px;color:var(--accent);font-weight:500}.place .pick small{font-size:13px;color:var(--sub)}
+.place a{width:52px;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.opt.skip{grid-column:1/-1;background:transparent;box-shadow:none;color:var(--sub);font-size:15px}
+.sheet{max-height:85vh;overflow-y:auto}
 /* cta */
 .cta{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(to top,var(--bg) 60%,rgba(245,241,236,0));z-index:10}
@@ -150,8 +156,6 @@ footer b{color:var(--ink)}
     <div class="tabs" id="tabs"></div>
     <div class="pool" id="pool"></div>
   </section>
-
-  <footer>Frohe Weihnachten.<br>Ich freu mich auf uns. <b>Nico</b></footer>
 </main>
 
 <div class="cta"><button id="reserve">Meinen Tag reservieren</button></div>
@@ -189,14 +193,30 @@ tick(); setInterval(tick,1000);
 
 const FOOD = [
   {id:'it',em:'🍝',t:'Italienisch'},{id:'as',em:'🍜',t:'Asiatisch'},{id:'bu',em:'🍔',t:'Burger'},
-  {id:'fi',em:'🐟',t:'Fischbrötchen'},{id:'br',em:'🥐',t:'Brunch & Café'},{id:'su',em:'🎲',t:'Überrasch mich'}
+  {id:'br',em:'🥞',t:'Brunch & Café'},{id:'fe',em:'✨',t:'Schick essen'},{id:'su',em:'🎲',t:'Überrasch mich'}
 ];
+// vegan bzw. vegetarisch freundlich, Stand Dez. 2026
+const PLACES = {
+  it:[{n:'Piazza Romana',a:'Rotherbaum',d:'Italiener mit vegetarisch-veganer Karte, top bewertet'}],
+  as:[{n:'Buddha Kitchen',a:'Harburg',d:'Rein vegan, beliebt in Harburg',near:true},
+      {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, deutsch-asiatisch, warmes Ambiente'},
+      {n:'Vilai Vegan House',a:'Ottensen',d:'Vegan & sehr gut bewertet'}],
+  bu:[{n:'Happenpappen',a:'St. Pauli',d:'Vollwertig vegan, hausgemachte Saucen'},
+      {n:'Peter Pane',a:'Innenstadt',d:'Burger-Kette mit vielen veganen Patties'}],
+  br:[{n:'Good One Café',a:'Eimsbüttel',d:'Rein vegan, Brunch-Liebling (reservieren!)'},
+      {n:'Mamalicious',a:'Schanzenviertel',d:'Pancake-Türme & veganes „Rührei“'},
+      {n:'Café Miller',a:'St. Pauli',d:'Vegan mit St.-Pauli-Charme'}],
+  cafe:[{n:'Café Beerental',a:'Harburg',d:'Ruhig gelegen, immer vegane Torte',near:true},
+        {n:'Manos Vegan Cake',a:'Ottensen',d:'Alles vegan: Kuchen & Torten'}],
+  fe:[{n:'The Vegan Eagle',a:'Hamburg',d:'Gehobene vegane Küche, saisonale Karte'},
+      {n:'Citta Vegan House',a:'Eimsbüttel',d:'Vegan, schön für den Abend'}]
+};
 const IDEAS = {
   'Essen':[
-    {id:'fruehstueck',em:'🥐',t:'Frühstück',s:'Gemütlich in den Tag',food:true},
-    {id:'mittag',em:'🍽️',t:'Mittagessen',s:'Nach dem Spa',food:true},
-    {id:'kaffee',em:'☕️',t:'Kaffee & Kuchen',s:'Süße Pause'},
-    {id:'abend',em:'🕯️',t:'Abendessen',s:'Schön ausklingen lassen',food:true}
+    {id:'fruehstueck',em:'🥐',t:'Frühstück / Brunch',s:'Vegan in den Tag',food:'br'},
+    {id:'mittag',em:'🍽️',t:'Mittagessen',s:'Nach dem Spa',food:'pick'},
+    {id:'kaffee',em:'☕️',t:'Kaffee & Kuchen',s:'Vegane Torte?',food:'cafe'},
+    {id:'abend',em:'🕯️',t:'Abendessen',s:'Schön ausklingen lassen',food:'pick'}
   ],
   'Draußen':[
     {id:'alster',em:'🚶‍♀️',t:'Spaziergang an der Alster',s:'Frische Luft nach der Sauna'},
@@ -234,7 +254,7 @@ function renderDay(){
     const el = document.createElement('div');
     el.className = 'item'+(a.fixed?' fixed':'');
     el.dataset.id = p.id;
-    const sub = p.food ? foodName(p.food) : a.s;
+    const sub = p.place ? p.place.n+' · '+p.place.a : (p.food ? foodName(p.food) : a.s);
     el.innerHTML = `<div class="em">${a.em}</div><div class="t"><b>${a.t}</b><span>${sub}</span></div>`+
       (a.fixed ? '' : `<button class="x" aria-label="${a.t} entfernen">×</button><div class="grip" aria-hidden="true">⋮⋮</div>`);
     if(!a.fixed){
@@ -277,17 +297,40 @@ function add(id, index){
 }
 
 const sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
+function maps(pl){ return 'https://maps.apple.com/?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a); }
 function askFood(entry,a){
+  if (a.food!=='pick') return showPlaces(entry,a,a.food);
   document.getElementById('sheetTitle').textContent = a.t+': worauf hast du Lust?';
+  document.getElementById('sheetSub').textContent = 'Alles vegan oder vegetarisch.';
   const o=document.getElementById('opts'); o.innerHTML='';
   FOOD.forEach(f=>{
     const b=document.createElement('button'); b.className='opt';
     b.innerHTML=`<span class="em">${f.em}</span>${f.t}`;
-    b.onclick=()=>{ entry.food=f.id; save(); closeSheet(); renderAll(); };
+    b.onclick=()=>{
+      entry.food=f.id; save();
+      let k=f.id; if(k==='su'){ const ks=Object.keys(PLACES).filter(x=>x!=='cafe'); k=ks[Math.floor(Math.random()*ks.length)]; }
+      showPlaces(entry,a,k);
+    };
     o.appendChild(b);
   });
-  sheet.classList.add('on'); scrim.classList.add('on');
+  openSheet();
 }
+function showPlaces(entry,a,k){
+  const list=PLACES[k]||[];
+  document.getElementById('sheetTitle').textContent = 'Wie wär’s hiermit?';
+  document.getElementById('sheetSub').textContent = 'Gut bewertet & vegan-freundlich. Tipp zum Auswählen.';
+  const o=document.getElementById('opts'); o.innerHTML='';
+  list.forEach(pl=>{
+    const b=document.createElement('div'); b.className='place';
+    b.innerHTML=`<button class="pick"><b>${pl.n}</b><span>${pl.a}${pl.near?' · nah am Spa':''}</span><small>${pl.d}</small></button><a href="${maps(pl)}" target="_blank" rel="noopener" aria-label="${pl.n} in Karten öffnen">📍</a>`;
+    b.querySelector('.pick').onclick=()=>{ entry.place=pl; save(); closeSheet(); renderAll(); };
+    o.appendChild(b);
+  });
+  const skip=document.createElement('button'); skip.className='opt skip'; skip.textContent='Entscheiden wir spontan';
+  skip.onclick=()=>{ closeSheet(); renderAll(); }; o.appendChild(skip);
+  openSheet();
+}
+function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
 function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
 scrim.onclick=closeSheet;
 
@@ -312,7 +355,7 @@ if (window.Sortable){
 
 function summary(){
   return plan.map(p=>{
-    const a=find(p.id); return a.em+' '+a.t+(p.food?' ('+foodName(p.food)+')':'')+(a.fixed?' · 09:30–11:30':'');
+    const a=find(p.id); return a.em+' '+a.t+(p.place?' – '+p.place.n+' ('+p.place.a+')':(p.food&&foodName(p.food)?' ('+foodName(p.food)+')':''))+(a.fixed?' · 09:30–11:30':'');
   });
 }
 document.getElementById('reserve').onclick=()=>{
