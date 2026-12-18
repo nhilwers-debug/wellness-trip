@@ -89,7 +89,7 @@ section{margin-top:44px}
 .place{grid-column:1/-1;display:flex;gap:8px;align-items:stretch}
 .place .pick{flex:1;text-align:left;border:0;padding:14px 16px;border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:2px}
 .place .pick b{font-size:16px}.place .pick span{font-size:13px;color:var(--accent);font-weight:500}.place .pick small{font-size:13px;color:var(--sub)}
-.place a{width:52px;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.place .pinfo{width:52px;border:0;color:var(--sub);font-family:Georgia,serif;font-style:italic;font-weight:600;cursor:pointer;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .opt.skip{grid-column:1/-1;background:transparent;box-shadow:none;color:var(--sub);font-size:15px}
 .sheet{max-height:85vh;overflow-y:auto}
 .chip .info{position:absolute;bottom:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #C9BFB5;color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:600;font-style:italic;font-family:Georgia,serif;background:rgba(255,255,255,.8)}
@@ -377,13 +377,42 @@ function showPlaces(entry,a,k){
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(pl=>{
     const b=document.createElement('div'); b.className='place';
-    b.innerHTML=`<button class="pick"><b>${pl.n}</b><span>${pl.a}${pl.near?' · nah am Spa':''}</span><small>${pl.d}</small></button><a href="${maps(pl)}" target="_blank" rel="noopener" aria-label="${pl.n} in Karten öffnen">📍</a>`;
+    b.innerHTML=`<button class="pick"><b>${pl.n}</b><span>${pl.a}${pl.near?' · nah am Spa':''}</span><small>${pl.d}</small></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
+    b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b);
     b.querySelector('.pick').onclick=()=>{ entry.place=pl; save(); closeSheet(); renderAll(); };
     o.appendChild(b);
   });
   const skip=document.createElement('button'); skip.className='opt skip'; skip.textContent='Entscheiden wir spontan';
   skip.onclick=()=>{ closeSheet(); renderAll(); }; o.appendChild(skip);
   openSheet();
+}
+
+function openPlaceInfo(pl,entry,fromEl){
+  const r=fromEl.getBoundingClientRect();
+  const web='https://www.google.com/search?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
+  flipWrap.innerHTML=`<div class="fcard" style="--x:${r.left}px;--y:${r.top}px;--w:${r.width}px;--h:${r.height}px">
+    <div class="face front"><div class="em big">🍽️</div><b>${pl.n}</b></div>
+    <div class="face back">
+      <button class="fclose" aria-label="Schließen">×</button>
+      <div class="fimg"><span>🌱</span></div>
+      <div class="fbody">
+        <h3>${pl.n}</h3>
+        <p class="fsub">${pl.a}${pl.near?' · nah am Spa':''}</p>
+        <p class="ftxt">${pl.d}. Vegan bzw. vegetarisch freundlich. Öffnungszeiten am besten vorher checken.</p>
+        <div class="fbtns">
+          <button class="fb dark" id="fpick">Das nehmen wir</button>
+          <a class="fb" href="${web}" target="_blank" rel="noopener">🌐 Website & Bilder</a>
+          <a class="fb" href="${maps(pl)}" target="_blank" rel="noopener">📍 In Karten öffnen</a>
+        </div>
+      </div>
+    </div></div>`;
+  flipWrap.classList.add('on');
+  const card=flipWrap.querySelector('.fcard');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('open')));
+  const close=(cb)=>{ card.classList.remove('open'); setTimeout(()=>{flipWrap.classList.remove('on'); flipWrap.innerHTML=''; if(cb) cb();}, reduce?0:650); };
+  flipWrap.querySelector('.fclose').onclick=()=>close();
+  flipWrap.onclick=(e)=>{ if(e.target===flipWrap) close(); };
+  flipWrap.querySelector('#fpick').onclick=()=>close(()=>{ entry.place=pl; save(); closeSheet(); renderAll(); });
 }
 function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
 function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
