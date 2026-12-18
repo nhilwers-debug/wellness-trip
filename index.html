@@ -378,7 +378,7 @@ function showPlaces(entry,a,k){
   list.forEach(pl=>{
     const b=document.createElement('div'); b.className='place';
     b.innerHTML=`<button class="pick"><b>${pl.n}</b><span>${pl.a}${pl.near?' · nah am Spa':''}</span><small>${pl.d}</small></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
-    b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b);
+    b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b,k);
     b.querySelector('.pick').onclick=()=>{ entry.place=pl; save(); closeSheet(); renderAll(); };
     o.appendChild(b);
   });
@@ -387,14 +387,15 @@ function showPlaces(entry,a,k){
   openSheet();
 }
 
-function openPlaceInfo(pl,entry,fromEl){
+const KIMG={it:'Pizza',as:'Curry',bu:'Hamburger',br:'Pfannkuchen',cafe:'Torte',fe:'Risotto'};
+function openPlaceInfo(pl,entry,fromEl,k){
   const r=fromEl.getBoundingClientRect();
   const web='https://www.google.com/search?q='+encodeURIComponent(pl.n+' Hamburg '+pl.a);
   flipWrap.innerHTML=`<div class="fcard" style="--x:${r.left}px;--y:${r.top}px;--w:${r.width}px;--h:${r.height}px">
     <div class="face front"><div class="em big">🍽️</div><b>${pl.n}</b></div>
     <div class="face back">
       <button class="fclose" aria-label="Schließen">×</button>
-      <div class="fimg"><span>🌱</span></div>
+      <div class="fimg" id="pimg"><span>🌱</span></div>
       <div class="fbody">
         <h3>${pl.n}</h3>
         <p class="fsub">${pl.a}${pl.near?' · nah am Spa':''}</p>
@@ -412,6 +413,7 @@ function openPlaceInfo(pl,entry,fromEl){
   const close=(cb)=>{ card.classList.remove('open'); setTimeout(()=>{flipWrap.classList.remove('on'); flipWrap.innerHTML=''; if(cb) cb();}, reduce?0:650); };
   flipWrap.querySelector('.fclose').onclick=()=>close();
   flipWrap.onclick=(e)=>{ if(e.target===flipWrap) close(); };
+  if(KIMG[k]) wiki(KIMG[k]).then(j=>{ const im=flipWrap.querySelector('#pimg'); const src=j&&((j.originalimage&&j.originalimage.source)||(j.thumbnail&&j.thumbnail.source)); if(im&&src) im.innerHTML=`<img src="${src}" alt=""><small>Symbolbild · Wikipedia</small>`; });
   flipWrap.querySelector('#fpick').onclick=()=>close(()=>{ entry.place=pl; save(); closeSheet(); renderAll(); });
 }
 function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); }
