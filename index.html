@@ -67,6 +67,16 @@ section{margin-top:44px}
 .day{padding:10px;min-height:120px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 12px;margin:6px 0;border-radius:16px;background:#fff;
   box-shadow:0 1px 2px rgba(0,0,0,.05);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.leg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 -2px 30px;padding:4px 0 4px 18px;border-left:2px dashed #D9CFC6;font-size:13px;color:var(--sub)}
+.leg .lb{border:0;background:rgba(255,255,255,.7);border-radius:999px;padding:6px 10px 6px 12px;font:inherit;font-size:13px;color:#1d1d1f;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.leg .lb i{font-family:Georgia,serif;font-weight:700;font-size:11px;width:18px;height:18px;border-radius:50%;border:1px solid #C9BFB5;display:grid;place-items:center;color:var(--sub)}
+.leg .free{color:#5E8C61;font-weight:500}.leg .late{color:#C0392B;font-weight:600}
+.item .t .tm{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.item.fixed .t .tm{color:rgba(255,255,255,.9)}
+.legopt{grid-column:1/-1;display:flex;gap:8px}.legopt .lpick{flex:1;text-align:left;border:2px solid transparent;padding:14px 16px;border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.legopt.on .lpick{border-color:#1d1d1f}.legopt .lpick small{font-size:13px;color:var(--sub);line-height:1.35}
+.legopt .lgo{width:52px;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;color:#1d1d1f;font-size:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.legtip{grid-column:1/-1;margin:8px 2px 4px;font-size:14px;color:#1d1d1f;background:#F3EDE6;border-radius:14px;padding:12px 14px}
 .item .em{font-size:24px;width:40px;height:40px;border-radius:12px;background:#F6F2EE;display:grid;place-items:center;flex:none}
 .item .t{flex:1;min-width:0}
 .item .t b{display:block;font-size:16px;font-weight:600}
@@ -341,13 +351,13 @@ const IDEAS = {
     {id:'binnenhafen',em:'⛵️',t:'Harburger Binnenhafen',s:'Alte Speicher & Schlossinsel'}
   ],
   'Nur am 30.01.':[
-    {id:'candle',em:'🕯️',t:'Candlelight-Konzert',s:'Love Songs · 17:30 · ab 29,50 €'},
-    {id:'elphikonzert',em:'🎷',t:'Abend in der Elphi',s:'Orchester & Saxophon · 20 Uhr · ab 14 €'},
+    {id:'candle',em:'🕯️',t:'Candlelight-Konzert',s:'Love Songs · 17:30 Uhr'},
+    {id:'elphikonzert',em:'🎷',t:'Abend in der Elphi',s:'Orchester & Saxophon · 20 Uhr'},
     {id:'turnkunst',em:'🤸‍♀️',t:'Feuerwerk der Turnkunst',s:'Akrobatik-Show · 14 oder 19 Uhr'}
   ],
   'Was Besonderes':[
-    {id:'lichter',em:'🚢',t:'Hafen-Lichterfahrt',s:'Im Dunkeln durch den Hafen · ab ca. 26 €'},
-    {id:'planetarium',em:'🌌',t:'Planetarium',s:'Zurücklehnen, Sterne gucken · ca. 12 €'},
+    {id:'lichter',em:'🚢',t:'Hafen-Lichterfahrt',s:'Im Dunkeln durch den Hafen'},
+    {id:'planetarium',em:'🌌',t:'Planetarium',s:'Zurücklehnen, Sterne gucken'},
     {id:'puzzle',em:'🍸',t:'Drinks über den Dächern',s:'Puzzle Bar · 15. Stock · ab 18 Uhr'}
   ],
   'Entspannt':[
@@ -378,8 +388,8 @@ const INFO = {
   mittag:{txt:'Nach dem Spa haben wir bestimmt Hunger. Du suchst aus, worauf du Lust hast.'},
   kaffee:{txt:'Ein Stück vegane Torte und ein Kaffee.'},
   abend:{txt:'Den Tag schön ausklingen lassen.'},
-  candle:{web:'https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/',map:'Hauptkirche St. Petri Hamburg',txt:'Romantische Love Songs in der ältesten Kirche Hamburgs, nur bei Kerzenlicht. Samstag, 17:30 Uhr in St. Petri. Tickets ab 29,50 €.'},
-  elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Orchester trifft Saxophon-Quartett, Samstag um 20 Uhr im Großen Saal. Tickets ab 14 €.'},
+  candle:{web:'https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/',map:'Hauptkirche St. Petri Hamburg',txt:'Romantische Love Songs in der ältesten Kirche Hamburgs, nur bei Kerzenlicht. Samstag, 17:30 Uhr in St. Petri.'},
+  elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Orchester trifft Saxophon-Quartett, Samstag um 20 Uhr im Großen Saal.'},
   turnkunst:{web:'https://www.eventim.de/event/feuerwerk-der-turnkunst-hope-tournee-2027-barclays-arena-21089999/',map:'Barclays Arena Hamburg',txt:'Europas erfolgreichste Turnshow „hope“: Akrobatik, Live-Musik und Comedy. Samstag um 14 oder 19 Uhr in der Barclays Arena. Das Ticket gilt auch für Bus & Bahn.'},
   lichter:{web:'https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704',map:'Landungsbrücken Hamburg',txt:'Nach Sonnenuntergang mit der Barkasse ab den Landungsbrücken durch den beleuchteten Hafen und, wenn die Tide passt, durch die Speicherstadt.'},
   planetarium:{wiki:'Planetarium Hamburg',web:'https://www.planetarium-hamburg.de',map:'Planetarium Hamburg',txt:'Im alten Wasserturm im Stadtpark: zurücklehnen und unter dem Sternenhimmel durchs Universum reisen.'},
@@ -395,7 +405,7 @@ async function wiki(title){
   }catch(e){ return null; }
 }
 
-const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'09:30 – 11:30',fixed:true};
+const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'Sauna, Whirlpool & Regendusche',fixed:true};
 
 let plan = [];
 try { plan = JSON.parse(localStorage.getItem('wt-plan')||'null') || []; } catch(e){}
@@ -406,7 +416,87 @@ const find = id => id==='spa' ? SPA : ALL.find(a=>a.id===id);
 const foodName = f => (FOOD.find(x=>x.id===f)||{}).t;
 
 const dayEl = document.getElementById('day');
+
+// ---------- Zeitplan & Wege ----------
+const DUR={spa:120,fruehstueck:75,mittag:75,kaffee:60,abend:105,alster:60,elbstrand:75,planten:60,muehlenteich:45,
+  elphi:45,speicher:60,wunderland:150,landungs:60,binnenhafen:45,shopping:90,kino:150,couch:0,hotel:0,
+  candle:75,elphikonzert:120,turnkunst:150,lichter:75,planetarium:60,puzzle:90};
+const FIX={spa:'09:30',candle:'17:30',elphikonzert:'20:00',turnkunst:'19:00'};
+const toMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b;};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+const r5=m=>Math.max(5,Math.round(m/5)*5);
+const MODES={walk:{em:'🚶',t:'zu Fuß'},bahn:{em:'🚆',t:'mit der Bahn'},car:{em:'🚗',t:'mit dem Auto'}};
+function legMin(mode,d){
+  if(mode==='walk') return r5(d*1.3*12);
+  if(mode==='bahn') return r5(12+d*3);
+  return r5(18+d*2.2);
+}
+function geoOf(p){ const g=stopGeo(p); return g?g.ll:null; }
+function schedule(){
+  const out=plan.map(()=>({}));
+  // incoming legs
+  let prev=null;
+  plan.forEach((p,i)=>{
+    const g=geoOf(p);
+    if(i>0){
+      if(prev&&g){ const d=km(prev,g); const mode=p.mode||(d<1.3?'walk':'bahn'); out[i].leg={d,mode,min:legMin(mode,d),from:prev,to:g}; }
+      else out[i].leg={min:15,unknown:true};
+    }
+    if(g) prev=g;
+  });
+  const si=Math.max(0,plan.findIndex(p=>p.id==='spa'));
+  // forward from spa
+  let t=toMin(FIX.spa);
+  for(let i=si;i<plan.length;i++){
+    const p=plan[i];
+    if(i>si) t+=out[i].leg.min;
+    if(FIX[p.id]&&p.id!=='spa'){ const at=toMin(FIX[p.id]); if(t<at){ out[i].gap=at-t; t=at; } else if(t>at+5){ out[i].late=t-at; } }
+    out[i].start=t; t+=DUR[p.id]??60; out[i].end=t;
+  }
+  // backward before spa
+  t=toMin(FIX.spa);
+  for(let i=si-1;i>=0;i--){
+    t-=out[i+1].leg.min; out[i].end=t; t-=DUR[plan[i].id]??60; out[i].start=t;
+  }
+  return out;
+}
+function appleDir(from,to,mode){
+  const f={walk:'w',bahn:'r',car:'d'}[mode]; return `https://maps.apple.com/?saddr=${from[0]},${from[1]}&daddr=${to[0]},${to[1]}&dirflg=${f}`;
+}
+const HOTEL_HB=[53.46204,9.98662];
+function openLeg(i){
+  const S=schedule(); const L=S[i].leg; const p=plan[i]; const prevP=plan[i-1];
+  const toName=(stopGeo(p)||{}).t||find(p.id).t, fromName=(stopGeo(prevP)||{}).t||find(prevP.id).t;
+  document.getElementById('sheetTitle').textContent='So kommen wir hin';
+  document.getElementById('sheetSub').textContent=fromName+' → '+toName+' · ≈ '+(L.d<10?L.d.toFixed(1).replace('.',','):Math.round(L.d))+' km';
+  const o=document.getElementById('opts'); o.innerHTML='';
+  const inHarburg=ll=>km(ll,[53.4567,9.984])<2.5;
+  const cityTrip=inHarburg(L.from)&&!inHarburg(L.to);
+  ['walk','bahn','car'].forEach(m=>{
+    const min=legMin(m,L.d); if(m==='walk'&&L.d>4) return;
+    const tip={walk:'Gemütlich laufen, unterwegs gucken.',
+      bahn:cityTrip?'Ab „Harburg Rathaus“ fährt die S-Bahn direkt Richtung Innenstadt. Kein Parkplatz-Stress.':'S-Bahn, U-Bahn oder Bus. Kein Parkplatz-Stress.',
+      car:cityTrip?'Ehrlich: Parken in der City ist samstags teuer und voll. Besser Auto am Hotel lassen und Bahn fahren.':'Inkl. ca. 10 Min. Parkplatz suchen.'}[m];
+    const b=document.createElement('div'); b.className='legopt'+((p.mode||(L.d<1.3?'walk':'bahn'))===m?' on':'');
+    b.innerHTML=`<button class="lpick"><b>${MODES[m].em} ${MODES[m].t} · ca. ${min} Min.</b><small>${tip}</small></button>
+      <a class="lgo" href="${appleDir(L.from,L.to,m)}" target="_blank" rel="noopener" aria-label="Route">↗︎</a>`;
+    b.querySelector('.lpick').onclick=()=>{ p.mode=m; save(); closeSheet(); renderAll(); };
+    o.appendChild(b);
+    if(m==='car'){
+      const pk=document.createElement('a'); pk.className='opt skip'; pk.target='_blank'; pk.rel='noopener';
+      pk.style.gridColumn='1/-1';pk.style.textAlign='center';pk.href=`https://maps.apple.com/?q=Parkhaus&sll=${L.to[0]},${L.to[1]}&z=15`; pk.textContent='🅿️ Parkhäuser in der Nähe zeigen'; o.appendChild(pk);
+    }
+  });
+  if(cityTrip){
+    const t=document.createElement('p'); t.className='legtip';
+    t.textContent='💡 Unser Plan: Auto morgens am Hotel parken, zu Fuß zum Spa und danach mit der S-Bahn in die Stadt.';
+    o.appendChild(t);
+  }
+  openSheet();
+}
+
 function renderDay(){
+  const S=schedule();
   dayEl.innerHTML = '';
   plan.forEach((p,i)=>{
     const a = find(p.id); if(!a) return;
@@ -414,7 +504,18 @@ function renderDay(){
     el.className = 'item'+(a.fixed?' fixed':'');
     el.dataset.id = p.id;
     const sub = p.place ? p.place.n+' · '+p.place.a : (p.food ? foodName(p.food) : a.s);
-    el.innerHTML = `<div class="em">${a.em}</div><div class="t"><b>${a.t}</b><span>${sub}</span></div>`+
+    const sc=S[i];
+    if(i>0){
+      const L=sc.leg, lg=document.createElement('div'); lg.className='leg';
+      const gap=sc.gap&&sc.gap>=15?`<span class="free">☕️ ${sc.gap>=60?Math.floor(sc.gap/60)+' Std. '+(sc.gap%60?sc.gap%60+' Min. ':''):sc.gap+' Min. '}Luft</span>`:'';
+      const late=sc.late?`<span class="late">⚠️ wird knapp</span>`:'';
+      lg.innerHTML = L.unknown ? `<span class="lt">⋯ ca. 15 Min. Weg</span>${gap}${late}`
+        : `<button class="lb">${MODES[L.mode].em} ca. ${L.min} Min. ${MODES[L.mode].t}<i>i</i></button>${gap}${late}`;
+      if(!L.unknown) lg.querySelector('.lb').onclick=()=>openLeg(i);
+      dayEl.appendChild(lg);
+    }
+    const tm=`<em class="tm">${hm(sc.start)}${DUR[p.id]?' – '+hm(sc.end):''}${FIX[p.id]?' · fest':''}</em>`;
+    el.innerHTML = `<div class="em">${a.em}</div><div class="t">${tm}<b>${a.t}</b><span>${sub}</span></div>`+
       (a.fixed ? '' : `<button class="x" aria-label="${a.t} entfernen">×</button><div class="grip" aria-hidden="true">⋮⋮</div>`);
     el.querySelector('.t').onclick=()=>openInfo(p.id,el);
     if(!a.fixed){
@@ -533,6 +634,11 @@ function add(id, index){
   const entry = {id};
   const at = index==null ? plan.length : index;
   if (a.food){ entry._at=at; renderAll(); return askFood(entry, a); }
+  if (FIX[id] && index==null){
+    const S=schedule(), si=plan.findIndex(p=>p.id==='spa'), atm=toMin(FIX[id]);
+    let j=plan.length; for(let k=si+1;k<plan.length;k++){ if(S[k].start>=atm){ j=k; break; } }
+    plan.splice(j,0,entry); save(); return renderAll();
+  }
   plan.splice(at,0,entry); save(); renderAll();
 }
 
@@ -668,13 +774,13 @@ renderTabs(); renderAll();
 
 if (window.Sortable){
   Sortable.create(dayEl,{
-    group:{name:'day',pull:false,put:['pool']}, animation:180, filter:'.fixed,.empty,.x',
+    group:{name:'day',pull:false,put:['pool']}, animation:180, draggable:'.item', filter:'.fixed,.empty,.x',
     preventOnFilter:false, delay:120, delayOnTouchOnly:true,
-    onAdd(evt){ const id=evt.item.dataset.id; const idx=evt.newIndex; evt.item.remove(); add(id, Math.min(idx, plan.length)); },
+    onAdd(evt){ const id=evt.item.dataset.id; let idx=0,n=evt.item; while((n=n.previousElementSibling)) if(n.classList.contains('item')) idx++; evt.item.remove(); add(id, Math.min(idx, plan.length)); },
     onEnd(evt){
       if (evt.from!==dayEl) return;
       const ids=[...dayEl.querySelectorAll('.item')].map(n=>n.dataset.id);
-      plan = ids.map(id=>plan.find(p=>p.id===id)).filter(Boolean); save();
+      plan = ids.map(id=>plan.find(p=>p.id===id)).filter(Boolean); save(); renderAll();
     }
   });
   Sortable.create(poolEl,{
@@ -684,8 +790,9 @@ if (window.Sortable){
 }
 
 function summary(){
-  return plan.map(p=>{
-    const a=find(p.id); return a.em+' '+a.t+(p.place?' – '+p.place.n+' ('+p.place.a+')':(p.food&&foodName(p.food)?' ('+foodName(p.food)+')':''))+(a.fixed?' · 09:30–11:30':'');
+  const S=schedule();
+  return plan.map((p,i)=>{
+    const a=find(p.id); return hm(S[i].start)+'  '+a.em+' '+a.t+(p.place?' – '+p.place.n+' ('+p.place.a+')':(p.food&&foodName(p.food)?' ('+foodName(p.food)+')':''));
   });
 }
 document.getElementById('reserve').onclick=()=>{
