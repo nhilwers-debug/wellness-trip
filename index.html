@@ -75,7 +75,7 @@ section{margin-top:44px}
 .reset{display:block;margin:10px auto 2px;border:0;background:none;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .leg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 -2px 30px;padding:4px 0 4px 18px;border-left:2px dashed #D9CFC6;font-size:13px;color:var(--sub)}
 .leg .lb{border:0;background:rgba(255,255,255,.7);border-radius:999px;padding:6px 10px 6px 12px;font:inherit;font-size:13px;color:#1d1d1f;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.leg .lb i{font-family:Georgia,serif;font-weight:700;font-size:11px;width:18px;height:18px;border-radius:50%;border:1px solid #C9BFB5;display:grid;place-items:center;color:var(--sub)}
+.leg .lb i{line-height:0;width:18px;height:18px;border-radius:50%;border:1px solid #C9BFB5;display:grid;place-items:center;color:var(--sub)}
 .leg .free{color:#5E8C61;font-weight:500}.leg .late{color:#C0392B;font-weight:600}
 .item .t .tm{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .item.fixed .t .tm{color:rgba(255,255,255,.9)}
@@ -105,10 +105,11 @@ section{margin-top:44px}
 .chip:active{transform:scale(.97)}
 .chip .em{font-size:26px}
 .chip b{font-size:15px;font-weight:600;line-height:1.25}
-.chip .pd{font-style:normal;font-size:11px;font-weight:600;color:#1d1d1f;background:rgba(0,0,0,.05);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.chip .pd{margin-top:auto;margin-bottom:3px;font-style:normal;font-size:11px;font-weight:600;color:#1d1d1f;background:rgba(0,0,0,.05);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .chip span{font-size:13px;color:var(--sub);line-height:1.3}
-.chip .plus{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px}
+.chip .plus{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;line-height:0}
 .chip.added{opacity:.45}
+.chip.geo{min-height:150px}
 
 /* map */
 .mapwrap{position:relative;padding:0;overflow:hidden;border-radius:24px;height:340px}
@@ -169,10 +170,10 @@ section{margin-top:44px}
 .place .pick b{font-size:16px}.place .pick span{font-size:13px;color:var(--accent);font-weight:500}.place .pick small{font-size:13px;color:var(--sub)}
 .place .pick .tipb{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#C9653D;margin-bottom:2px}
 .place .pick .dist{font-style:normal;font-size:12px;font-weight:600;color:#1d1d1f;background:#F0ECE7;border-radius:999px;padding:3px 9px;align-self:flex-start;margin-top:6px}
-.place .pinfo{width:52px;border:0;color:var(--sub);font-family:Georgia,serif;font-style:italic;font-weight:600;cursor:pointer;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.place .pinfo{width:52px;border:0;color:var(--sub);line-height:0;cursor:pointer;border-radius:16px;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .opt.skip{grid-column:1/-1;background:transparent;box-shadow:none;color:var(--sub);font-size:15px}
 .sheet{max-height:85vh;overflow-y:auto}
-.chip .info{position:absolute;bottom:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #C9BFB5;color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:600;font-style:italic;font-family:Georgia,serif;background:rgba(255,255,255,.8)}
+.chip .info{position:absolute;bottom:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #C9BFB5;color:var(--sub);display:grid;place-items:center;line-height:0;background:rgba(255,255,255,.8)}
 .item .t{cursor:pointer}
 .flip{position:fixed;inset:0;z-index:40;display:none;background:rgba(30,22,16,0);transition:background .5s}
 .flip.on{display:block}
@@ -434,6 +435,9 @@ const foodName = f => (FOOD.find(x=>x.id===f)||{}).t;
 
 const dayEl = document.getElementById('day');
 
+const IC_PLUS='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const IC_CHECK='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_INFO=(w=14)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor"/><path d="M12 10.5v8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 // ---------- Zeitplan & Wege ----------
 const DUR={spa:120,fruehstueck:75,mittag:75,kaffee:60,abend:105,alster:60,elbstrand:75,planten:60,muehlenteich:45,
   elphi:45,speicher:60,wunderland:150,landungs:60,binnenhafen:45,shopping:90,kino:150,couch:0,hotel:0,
@@ -520,14 +524,14 @@ function renderDay(){
     const el = document.createElement('div');
     el.className = 'item'+(a.fixed?' fixed':'');
     el.dataset.id = p.id;
-    const sub = p.place ? p.place.n+' · '+p.place.a : (p.food ? foodName(p.food) : a.s);
+    const sub = p.place ? p.place.n+' · '+p.place.a : (p.food ? (foodName(p.food)||'') : (a.food?'':a.s));
     const sc=S[i];
     if(i>0){
       const L=sc.leg, lg=document.createElement('div'); lg.className='leg';
       const gap=sc.gap&&sc.gap>=15?`<span class="free">☕️ ${sc.gap>=60?Math.floor(sc.gap/60)+' Std. '+(sc.gap%60?sc.gap%60+' Min. ':''):sc.gap+' Min. '}Luft</span>`:'';
       const late=sc.late?`<span class="late">⚠️ wird knapp</span>`:'';
       lg.innerHTML = L.unknown ? `<span class="lt">⋯ ca. 15 Min. Weg</span>${gap}${late}`
-        : `<button class="lb">${MODES[L.mode].em} ca. ${L.min} Min. ${MODES[L.mode].t}<i>i</i></button>${gap}${late}`;
+        : `<button class="lb">${MODES[L.mode].em} ca. ${L.min} Min. ${MODES[L.mode].t}<i>${IC_INFO(10)}</i></button>${gap}${late}`;
       if(!L.unknown) lg.querySelector('.lb').onclick=()=>openLeg(i);
       dayEl.appendChild(lg);
     }
@@ -570,8 +574,8 @@ function renderPool(){
     .sort((x,y)=>(x.d==null)-(y.d==null)||(x.d!=null?x.d-y.d:x.i-y.i));
   items.forEach(({a,d})=>{
     const added = plan.some(p=>p.id===a.id);
-    const b=document.createElement('button'); b.className='chip'+(added?' added':''); b.dataset.id=a.id;
-    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b><span>${a.s}</span>${d!=null&&!added?`<em class="pd">📍 ${fmtDist(d)}</em>`:''}<div class="plus">${added?'✓':'+'}</div>${a.food?'':`<div class="info" role="button" tabindex="0" aria-label="Infos zu ${a.t}">i</div>`}`;
+    const b=document.createElement('button'); b.className='chip'+(added?' added':'')+(d!=null||!a.food?' geo':''); b.dataset.id=a.id;
+    b.innerHTML=`<div class="em">${a.em}</div><b>${a.t}</b>${a.food&&a.food!=='hotel'?'':`<span>${a.s}</span>`}${d!=null&&!added?`<em class="pd">📍 ${fmtDist(d)}</em>`:''}<div class="plus">${added?IC_CHECK:IC_PLUS}</div>${a.food?'':`<div class="info" role="button" tabindex="0" aria-label="Infos zu ${a.t}">${IC_INFO()}</div>`}`;
     b.onclick=(e)=>{ if(e.target.closest('.info')){ e.stopPropagation(); return openInfo(a.id,b); } if(!added) add(a.id); };
     poolEl.appendChild(b);
   });
@@ -700,7 +704,7 @@ function showPlaces(entry,a,k){
   const o=document.getElementById('opts'); o.innerHTML='';
   list.forEach(({pl,d})=>{
     const b=document.createElement('div'); b.className='place';
-    b.innerHTML=`<button class="pick">${pl.tip?'<i class="tipb">⭐ Unser Tipp</i>':''}<b>${pl.n}</b><span>${pl.a}${pl.veg===1?' · 🌱 rein vegan':pl.veg===2?' · 🥕 vegetarisch':' · 🌱 vegane Optionen'}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">i</button>`;
+    b.innerHTML=`<button class="pick">${pl.tip?'<i class="tipb">⭐ Unser Tipp</i>':''}<b>${pl.n}</b><span>${pl.a}${pl.veg===1?' · 🌱 rein vegan':pl.veg===2?' · 🥕 vegetarisch':' · 🌱 vegane Optionen'}</span><small>${pl.d}</small><em class="dist">📍 ${fmtDist(d)}</em></button><button class="pinfo" aria-label="Infos zu ${pl.n}">${IC_INFO(18)}</button>`;
     b.querySelector('.pinfo').onclick=()=>openPlaceInfo(pl,entry,b,k);
     b.querySelector('.pick').onclick=()=>{ entry.place=pl; commit(entry); closeSheet(); renderAll(); };
     o.appendChild(b);
