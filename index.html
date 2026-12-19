@@ -48,6 +48,11 @@ section{margin-top:44px}
 .hl{position:relative;display:inline-block;color:#C9653D}.hl svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.32em;z-index:-1}
 .hw1{font-family:Caveat,cursive;font-weight:700;font-size:clamp(66px,19vw,110px);letter-spacing:-.01em;line-height:.85;transform:rotate(-3deg)}
 /* countdown */
+.calbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;max-width:320px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 3px rgba(0,0,0,.06);color:#1d1d1f;font-weight:600;font-size:16px;text-decoration:none}
+.calbtn:active{transform:scale(.98)}
+@keyframes wiggle{0%,100%{transform:rotate(-2.5deg) translateY(0)}25%{transform:rotate(-1.6deg) translateY(-2px)}50%{transform:rotate(-2.9deg) translateY(0)}75%{transform:rotate(-2deg) translateY(-1px)}}
+.pol{animation:wiggle 6s ease-in-out infinite;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.pol{animation:none}}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
 .cd div{padding:16px 6px 12px;text-align:center}
 .cd b{display:block;font-size:clamp(28px,8vw,40px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -235,6 +240,7 @@ footer b{color:var(--ink)}
     <div class="card"><b id="m">–</b><span>Min.</span></div>
     <div class="card"><b id="s">–</b><span>Sek.</span></div>
   </div>
+  <a class="calbtn" href="wellness.ics">📅 In den Kalender eintragen</a>
 
   <section>
     <h2>Das erwartet uns</h2>
