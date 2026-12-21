@@ -426,10 +426,11 @@ async function wiki(title){
 const SPA = {id:'spa',em:'🧖‍♀️',t:'Private Spa',s:'Sauna, Whirlpool & Regendusche',fixed:true};
 
 let plan = [];
-try { plan = JSON.parse(localStorage.getItem('wt-plan')||'null') || []; } catch(e){}
+try { ['wt-plan','wt-orga-ck'].forEach(k=>localStorage.removeItem(k)); sessionStorage.removeItem('wt-pw'); } catch(e){}
+try { plan = JSON.parse(localStorage.getItem('wt-plan-v2')||'null') || []; } catch(e){}
 if (!plan.find(p=>p.id==='spa')) plan = [{id:'spa'}].concat(plan);
 let tab = 'Essen';
-const save = () => { try { localStorage.setItem('wt-plan', JSON.stringify(plan)); } catch(e){} };
+const save = () => { try { localStorage.setItem('wt-plan-v2', JSON.stringify(plan)); } catch(e){} };
 const find = id => id==='spa' ? SPA : ALL.find(a=>a.id===id);
 const foodName = f => (FOOD.find(x=>x.id===f)||{}).t;
 
@@ -866,15 +867,15 @@ function orgaGate(p0){
     <input id="opw" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button id="ogo" class="btn2 dark">Öffnen</button><p id="oerr" class="oerr"></p></div>`;
   document.body.appendChild(o);
   const go=async()=>{ const pw=o.querySelector('#opw').value.trim();
-    try{ const pr=await unlock(pw); try{sessionStorage.setItem('wt-pw',pw);}catch(e){} o.remove(); showOrga(p0,pr); }
+    try{ const pr=await unlock(pw); try{sessionStorage.setItem('wt-pw-v2',pw);}catch(e){} o.remove(); showOrga(p0,pr); }
     catch(e){ o.querySelector('#oerr').textContent='Falsches Passwort'; o.querySelector('#opw').value=''; } };
   o.querySelector('#ogo').onclick=go; o.querySelector('#opw').onkeydown=e=>{ if(e.key==='Enter') go(); };
-  let saved=null; try{saved=sessionStorage.getItem('wt-pw');}catch(e){}
+  let saved=null; try{saved=sessionStorage.getItem('wt-pw-v2');}catch(e){}
   if(saved){ o.querySelector('#opw').value=saved; go(); } else setTimeout(()=>o.querySelector('#opw').focus(),100);
 }
 function showOrga(p0,PR={}){
   plan=p0; const S=schedule();
-  const ck=JSON.parse(localStorage.getItem('wt-orga-ck')||'{}');
+  const ck=JSON.parse(localStorage.getItem('wt-orga-ck-v2')||'{}');
   const rows=plan.map((p,i)=>{
     const a=find(p.id); if(!a) return '';
     const g=stopGeo(p), name=p.place?p.place.n:a.t;
@@ -894,7 +895,7 @@ function showOrga(p0,PR={}){
     <div class="card olist">${rows}</div>
     <p class="otip">💡 Auto morgens am B&B Harburg parken (Stellplatz vorher reservieren), zu Fuß zum Spa, danach S-Bahn ab Harburg Rathaus.</p></div>`;
   document.body.appendChild(o);
-  o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ ck[c.dataset.k]=c.checked; try{localStorage.setItem('wt-orga-ck',JSON.stringify(ck));}catch(e){} });
+  o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ ck[c.dataset.k]=c.checked; try{localStorage.setItem('wt-orga-ck-v2',JSON.stringify(ck));}catch(e){} });
 }
 document.getElementById('send').onclick=async()=>{
   const text='Mein Wellness-Tag am 30.01. in Hamburg:\n\n'+summary().join('\n')+'\n\nReserviert! ❤️\n\nDein Spickzettel: '+orgaLink();
