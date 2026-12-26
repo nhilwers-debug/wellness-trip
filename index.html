@@ -373,6 +373,14 @@ const IDEAS = {
     {id:'elphikonzert',em:'🎹',t:'Abend in der Elphi',s:'Klavier, Orchester & Bigband · 20 Uhr'},
     {id:'adele',em:'🎻',t:'Candlelight: Adele',s:'Adele-Songs vom Streichquartett · 20 Uhr'}
   ],
+  'Veganer Traum 🌱':[
+    {id:'v_chay',em:'🥢',t:'Chay Vegan',s:'Vietnamesisches Sushi, perfekt für ein Date'},
+    {id:'v_goodone',em:'🥞',t:'Good One Café',s:'Der vegane Brunch-Liebling'},
+    {id:'v_happen',em:'🍔',t:'Happenpappen',s:'Vollwertige Burger & hausgemachte Saucen'},
+    {id:'v_manos',em:'🍰',t:'Manos Vegan Cake',s:'Torten & Cheesecake, alles vegan'},
+    {id:'v_kjeks',em:'🍩',t:'Kjeks',s:'Cookies, Donuts & Zimtschnecken'},
+    {id:'v_maquis',em:'🍷',t:'Maquis',s:'Kleines Menü, komplett vegan möglich'}
+  ],
   'Was Besonderes':[
     {id:'lichter',em:'🚢',t:'Hafen-Lichterfahrt',s:'Im Dunkeln durch den Hafen'},
     {id:'planetarium',em:'🌌',t:'Planetarium',s:'Zurücklehnen, Sterne gucken'},
@@ -406,6 +414,12 @@ const INFO = {
   candle:{web:'https://feverup.com/m/620733',map:'Kulturkirche Altona Hamburg',txt:'Romantische Love Songs von einem Streichquartett, nur bei Kerzenschein. Samstag um 18 Uhr in der Kulturkirche Altona, etwa eine Stunde.'},
   elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/festivals/elbphilharmonie-visions/2715',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Pianist Leif Ove Andsnes mit dem NDR Orchester und Bigband, Samstag um 20 Uhr im Großen Saal.'},
   adele:{web:'https://feverup.com/m/260040',map:'Kulturkirche Altona Hamburg',txt:'Die großen Adele-Songs, gespielt von einem Streichquartett im Kerzenschein. Samstag um 20 Uhr in der Kulturkirche Altona.'},
+  v_chay:{web:'https://www.google.com/maps/search/?api=1&query=Chay+Vegan+Hamburg',map:'Chay Vegan Hamburg',txt:'Rein vegane vietnamesische Küche mitten in der City. Unbedingt das vegane Sushi probieren.'},
+  v_goodone:{web:'https://www.google.com/maps/search/?api=1&query=Good+One+Café+Hamburg',map:'Good One Café Hamburg',txt:'Komplett veganes Café in der Schanze. Bowls, Pancakes, guter Kaffee.'},
+  v_happen:{web:'https://www.google.com/maps/search/?api=1&query=Happenpappen+Hamburg',map:'Happenpappen Hamburg',txt:'Kleiner veganer Laden auf St. Pauli mit vollwertigen Burgern und Bowls.'},
+  v_manos:{web:'https://www.google.com/maps/search/?api=1&query=Manos+Vegan+Cake+Hamburg',map:'Manos Vegan Cake Hamburg',txt:'Vegane Konditorei in Ottensen. Riesige Auswahl an Torten und Cheesecakes.'},
+  v_kjeks:{web:'https://www.google.com/maps/search/?api=1&query=Kjeks+Schanze+Hamburg',map:'Kjeks Schanze Hamburg',txt:'Vegane Bäckerei mit Cookies, Donuts, Kuchen und Zimtschnecken.'},
+  v_maquis:{web:'https://www.google.com/maps/search/?api=1&query=Maquis+Hamburg',map:'Maquis Hamburg',txt:'Kleines Restaurant in Altona mit wechselndem Menü, das es komplett vegan gibt. Schön für den Abend.'},
   lichter:{web:'https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704',map:'Landungsbrücken Hamburg',txt:'Nach Sonnenuntergang mit der Barkasse ab den Landungsbrücken durch den beleuchteten Hafen und, wenn die Tide passt, durch die Speicherstadt.'},
   planetarium:{wiki:'Planetarium Hamburg',web:'https://www.planetarium-hamburg.de',map:'Planetarium Hamburg',txt:'Im alten Wasserturm im Stadtpark: zurücklehnen und unter dem Sternenhimmel durchs Universum reisen.'},
   puzzle:{web:'https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/',map:'Puzzle Bar Hamburg',txt:'Cocktails im 15. Stock mit Blick auf Elphi, Hafen und Michel. Die Bar ist von Sternekoch Kevin Fehling. Am besten reservieren.'},
@@ -437,7 +451,7 @@ const IC_PLUS='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true
 const IC_CHECK='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC_INFO=(w=14)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor"/><path d="M12 10.5v8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 // ---------- Zeitplan & Wege ----------
-const DUR={spa:120,fruehstueck:75,mittag:75,kaffee:60,abend:105,alster:60,elbstrand:75,planten:60,muehlenteich:45,
+const DUR={v_chay:75,v_goodone:75,v_happen:60,v_manos:45,v_kjeks:30,v_maquis:120,spa:120,fruehstueck:75,mittag:75,kaffee:60,abend:105,alster:60,elbstrand:75,planten:60,muehlenteich:45,
   elphi:45,speicher:60,wunderland:150,landungs:60,binnenhafen:45,shopping:90,kino:150,couch:0,hotel:0,
   candle:60,elphikonzert:90,adele:60,lichter:75,planetarium:60,puzzle:90};
 const FIX={spa:'09:30',candle:'18:00',elphikonzert:'20:00',adele:'20:00'};
@@ -581,7 +595,7 @@ function renderPool(){
 
 // ---------- Karte ----------
 const GEO = {
-  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], candle:[53.5568,9.9429,'Altona'], elphikonzert:[53.54129,9.98421,'HafenCity'], adele:[53.5568,9.9429,'Altona'], lichter:[53.5456,9.9704,'Landungsbrücken'], planetarium:[53.5973,10.0092,'Stadtpark'], puzzle:[53.54036,10.0076,'HafenCity'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
+  spa:[53.45669,9.98405,'Harburg'], v_chay:[53.55258,10.00204,'Altstadt'], v_goodone:[53.55847,9.96692,'Schanze'], v_happen:[53.55745,9.97038,'St. Pauli'], v_manos:[53.55448,9.93074,'Ottensen'], v_kjeks:[53.56247,9.96556,'Schanze'], v_maquis:[53.55141,9.94894,'Altona'], muehlenteich:[53.4495,9.9800,'Harburg'], candle:[53.5568,9.9429,'Altona'], elphikonzert:[53.54129,9.98421,'HafenCity'], adele:[53.5568,9.9429,'Altona'], lichter:[53.5456,9.9704,'Landungsbrücken'], planetarium:[53.5973,10.0092,'Stadtpark'], puzzle:[53.54036,10.0076,'HafenCity'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
   planten:[53.56196,9.98133,'St. Pauli'], elphi:[53.54129,9.98421,'HafenCity'], speicher:[53.54401,9.98698,'HafenCity'],
   wunderland:[53.54382,9.98894,'HafenCity'], landungs:[53.54555,9.97037,'St. Pauli'], shopping:[53.55127,10.0019,'Innenstadt']
 };
@@ -843,6 +857,11 @@ const TODO={
   candle:['🎟 Tickets kaufen','https://feverup.com/m/620733'],
   elphikonzert:['🎟 Tickets checken (evtl. ausverkauft)','https://www.elbphilharmonie.de/de/festivals/elbphilharmonie-visions/2715'],
   adele:['🎟 Tickets kaufen','https://feverup.com/m/260040'],
+  v_chay:['📞 Tisch reservieren','https://www.google.com/maps/search/?api=1&query=Chay+Vegan+Hamburg'],
+  v_goodone:['📞 Tisch reservieren','https://www.google.com/maps/search/?api=1&query=Good+One+Café+Hamburg'],
+  v_happen:['📞 Tisch reservieren','https://www.google.com/maps/search/?api=1&query=Happenpappen+Hamburg'],
+  v_manos:['📞 Tisch reservieren','https://www.google.com/maps/search/?api=1&query=Manos+Vegan+Cake+Hamburg'],
+  v_maquis:['📞 Tisch reservieren','https://www.google.com/maps/search/?api=1&query=Maquis+Hamburg'],
   lichter:['🎟 Fahrt buchen','https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704'],
   planetarium:['🎟 Show & Tickets wählen','https://www.planetarium-hamburg.de'],
   wunderland:['🎟 Zeitfenster buchen','https://www.miniatur-wunderland.de'],
