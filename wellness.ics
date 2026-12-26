@@ -20,14 +20,14 @@ TZNAME:CEST
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:wellness-tag-20270130@nhilwers-debug.github.io
-DTSTAMP:20261219T100000Z
-DTSTART;TZID=Europe/Berlin:20270130T093000
-DTEND;TZID=Europe/Berlin:20270130T113000
+UID:wellness-tag-20270206@nhilwers-debug.github.io
+DTSTAMP:20261226T230000Z
+DTSTART;TZID=Europe/Berlin:20270206T093000
+DTEND;TZID=Europe/Berlin:20270206T113000
 SUMMARY:🧖‍♀️ Unser Wellness-Tag
 LOCATION:MyWellness Hamburg-Harburg
 GEO:53.45669;9.98405
-DESCRIPTION:Private Spa für uns zwei. Den Rest vom Tag planst du hier: https://nhilwers-debug.github.io/wellness-trip/
+DESCRIPTION:Private Spa für uns zwei. Parken: Parkhaus Harburg Carrée\, Wilstorfer Str. 48. Den Rest vom Tag planst du hier: https://nhilwers-debug.github.io/wellness-trip/
 URL:https://nhilwers-debug.github.io/wellness-trip/
 BEGIN:VALARM
 ACTION:DISPLAY

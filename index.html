@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F1EC">
 <title>Unser Wellness-Tag · Hamburg</title>
-<meta name="description" content="Samstag, 30. Januar 2027 · Private Spa in Hamburg">
+<meta name="description" content="Samstag, 6. Februar 2027 · Private Spa in Hamburg">
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -249,7 +249,7 @@ footer b{color:var(--ink)}
       <div class="row"><div class="ic">🧖‍♀️</div>
         <div><small>Was</small><strong>Unser eigenes Spa</strong></div></div>
       <div class="row"><div class="ic">🕘</div>
-        <div><small>Wann</small><strong>Sa, 30.01.2027 · 09:30 – 11:30</strong></div></div>
+        <div><small>Wann</small><strong>Sa, 06.02.2027 · 09:30 – 11:30</strong></div></div>
       <div class="row"><div class="ic">📍</div>
         <div><small>Wo</small><strong>Hamburg</strong></div></div>
     </div>
@@ -296,7 +296,7 @@ footer b{color:var(--ink)}
 </div>
 
 <script>
-const START = new Date('2027-01-30T09:30:00+01:00');
+const START = new Date('2027-02-06T09:30:00+01:00');
 function tick(){
   let ms = START - new Date(); if (ms < 0) ms = 0;
   const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, s=Math.floor(ms/1e3)%60;
@@ -368,10 +368,10 @@ const IDEAS = {
     {id:'landungs',em:'⚓️',t:'Landungsbrücken & Elbtunnel',s:'Hamburg-Klassiker'},
     {id:'binnenhafen',em:'⛵️',t:'Harburger Binnenhafen',s:'Alte Speicher & Schlossinsel'}
   ],
-  'Nur am 30.01.':[
-    {id:'candle',em:'🕯️',t:'Candlelight-Konzert',s:'Love Songs · 17:30 Uhr'},
-    {id:'elphikonzert',em:'🎷',t:'Abend in der Elphi',s:'Orchester & Saxophon · 20 Uhr'},
-    {id:'turnkunst',em:'🤸‍♀️',t:'Feuerwerk der Turnkunst',s:'Akrobatik-Show · 14 oder 19 Uhr'}
+  'Nur am 06.02.':[
+    {id:'candle',em:'🕯️',t:'Candlelight Valentins-Special',s:'Love Songs bei Kerzenschein · 18 Uhr'},
+    {id:'elphikonzert',em:'🎹',t:'Abend in der Elphi',s:'Klavier, Orchester & Bigband · 20 Uhr'},
+    {id:'adele',em:'🎻',t:'Candlelight: Adele',s:'Adele-Songs vom Streichquartett · 20 Uhr'}
   ],
   'Was Besonderes':[
     {id:'lichter',em:'🚢',t:'Hafen-Lichterfahrt',s:'Im Dunkeln durch den Hafen'},
@@ -403,9 +403,9 @@ const INFO = {
   mittag:{txt:'Nach dem Spa haben wir bestimmt Hunger. Du suchst aus, worauf du Lust hast.'},
   kaffee:{txt:'Ein Stück vegane Torte und ein Kaffee.'},
   abend:{txt:'Den Tag schön ausklingen lassen.'},
-  candle:{web:'https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/',map:'Hauptkirche St. Petri Hamburg',txt:'Romantische Love Songs in der ältesten Kirche Hamburgs, nur bei Kerzenlicht. Samstag, 17:30 Uhr in St. Petri.'},
-  elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Orchester trifft Saxophon-Quartett, Samstag um 20 Uhr im Großen Saal.'},
-  turnkunst:{web:'https://www.eventim.de/event/feuerwerk-der-turnkunst-hope-tournee-2027-barclays-arena-21089999/',map:'Barclays Arena Hamburg',txt:'Europas erfolgreichste Turnshow „hope“: Akrobatik, Live-Musik und Comedy. Samstag um 14 oder 19 Uhr in der Barclays Arena. Das Ticket gilt auch für Bus & Bahn.'},
+  candle:{web:'https://feverup.com/m/620733',map:'Kulturkirche Altona Hamburg',txt:'Romantische Love Songs von einem Streichquartett, nur bei Kerzenschein. Samstag um 18 Uhr in der Kulturkirche Altona, etwa eine Stunde.'},
+  elphikonzert:{wiki:'Elbphilharmonie',web:'https://www.elbphilharmonie.de/de/festivals/elbphilharmonie-visions/2715',map:'Elbphilharmonie Hamburg',txt:'Einmal richtig drin sitzen statt nur auf der Plaza: Pianist Leif Ove Andsnes mit dem NDR Orchester und Bigband, Samstag um 20 Uhr im Großen Saal.'},
+  adele:{web:'https://feverup.com/m/260040',map:'Kulturkirche Altona Hamburg',txt:'Die großen Adele-Songs, gespielt von einem Streichquartett im Kerzenschein. Samstag um 20 Uhr in der Kulturkirche Altona.'},
   lichter:{web:'https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704',map:'Landungsbrücken Hamburg',txt:'Nach Sonnenuntergang mit der Barkasse ab den Landungsbrücken durch den beleuchteten Hafen und, wenn die Tide passt, durch die Speicherstadt.'},
   planetarium:{wiki:'Planetarium Hamburg',web:'https://www.planetarium-hamburg.de',map:'Planetarium Hamburg',txt:'Im alten Wasserturm im Stadtpark: zurücklehnen und unter dem Sternenhimmel durchs Universum reisen.'},
   puzzle:{web:'https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/',map:'Puzzle Bar Hamburg',txt:'Cocktails im 15. Stock mit Blick auf Elphi, Hafen und Michel. Die Bar ist von Sternekoch Kevin Fehling. Am besten reservieren.'},
@@ -439,8 +439,8 @@ const IC_INFO=(w=14)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-
 // ---------- Zeitplan & Wege ----------
 const DUR={spa:120,fruehstueck:75,mittag:75,kaffee:60,abend:105,alster:60,elbstrand:75,planten:60,muehlenteich:45,
   elphi:45,speicher:60,wunderland:150,landungs:60,binnenhafen:45,shopping:90,kino:150,couch:0,hotel:0,
-  candle:75,elphikonzert:120,turnkunst:150,lichter:75,planetarium:60,puzzle:90};
-const FIX={spa:'09:30',candle:'17:30',elphikonzert:'20:00',turnkunst:'19:00'};
+  candle:60,elphikonzert:90,adele:60,lichter:75,planetarium:60,puzzle:90};
+const FIX={spa:'09:30',candle:'18:00',elphikonzert:'20:00',adele:'20:00'};
 const toMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b;};
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
 const r5=m=>Math.max(5,Math.round(m/5)*5);
@@ -581,7 +581,7 @@ function renderPool(){
 
 // ---------- Karte ----------
 const GEO = {
-  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], candle:[53.5505,9.9965,'Altstadt'], elphikonzert:[53.54129,9.98421,'HafenCity'], turnkunst:[53.5895,9.8995,'Bahrenfeld'], lichter:[53.5456,9.9704,'Landungsbrücken'], planetarium:[53.5973,10.0092,'Stadtpark'], puzzle:[53.54036,10.0076,'HafenCity'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
+  spa:[53.45669,9.98405,'Harburg'], muehlenteich:[53.4495,9.9800,'Harburg'], candle:[53.5568,9.9429,'Altona'], elphikonzert:[53.54129,9.98421,'HafenCity'], adele:[53.5568,9.9429,'Altona'], lichter:[53.5456,9.9704,'Landungsbrücken'], planetarium:[53.5973,10.0092,'Stadtpark'], puzzle:[53.54036,10.0076,'HafenCity'], binnenhafen:[53.4655,9.9870,'Harburg'], alster:[53.5629,10.0035,'Außenalster'], elbstrand:[53.5445,9.9056,'Övelgönne'],
   planten:[53.56196,9.98133,'St. Pauli'], elphi:[53.54129,9.98421,'HafenCity'], speicher:[53.54401,9.98698,'HafenCity'],
   wunderland:[53.54382,9.98894,'HafenCity'], landungs:[53.54555,9.97037,'St. Pauli'], shopping:[53.55127,10.0019,'Innenstadt']
 };
@@ -840,17 +840,17 @@ function orgaFromHash(){
   }catch(e){ return null; }
 }
 const TODO={
-  candle:['🎟 Tickets kaufen','https://www.mvp.de/hamburg/veranstaltungen/1000-lights-concerts-romantic-love-songs-hamburg/'],
-  elphikonzert:['🎟 Tickets kaufen','https://www.elbphilharmonie.de/de/programm/hr-sinfonieorchester-rascher-saxophone-quartet-matthias-pintscher/28176'],
-  turnkunst:['🎟 Tickets kaufen','https://www.eventim.de/event/feuerwerk-der-turnkunst-hope-tournee-2027-barclays-arena-21089999/'],
+  candle:['🎟 Tickets kaufen','https://feverup.com/m/620733'],
+  elphikonzert:['🎟 Tickets checken (evtl. ausverkauft)','https://www.elbphilharmonie.de/de/festivals/elbphilharmonie-visions/2715'],
+  adele:['🎟 Tickets kaufen','https://feverup.com/m/260040'],
   lichter:['🎟 Fahrt buchen','https://www.hamburg.de/tourismus/hamburg-erkunden/lichterfahrt-hamburg-346704'],
   planetarium:['🎟 Show & Tickets wählen','https://www.planetarium-hamburg.de'],
   wunderland:['🎟 Zeitfenster buchen','https://www.miniatur-wunderland.de'],
   puzzle:['📞 Tisch reservieren','https://www.hamburg-tourism.de/shoppen-geniessen/szene-nachtleben/puzzle-bar/'],
-  kino:['🎬 Film & Kino aussuchen','https://www.google.com/search?q=Kino+Hamburg+Programm+30.01.2027']
+  kino:['🎬 Film & Kino aussuchen','https://www.google.com/search?q=Kino+Hamburg+Programm+06.02.2027']
 };
 
-const SECRET={"s": "16fX3RrcQWtomt1Ap0Rh/g==", "i": "X3ERUUb18r7Ud+WR", "c": "nLIk87OEXccMPKpJlwsarg818HWg+LUJ5Bu6ZaPqZUy7YZDsZW5taUR6ap/AIDZMoVmX2M4KCwYupLLt7mtgMbl7Wwl1KHYcbZuAaW2hkMG2PSmHm/sAH4DpvmdWkliiKc02w1/Sb4GEUy79zYINJU5FoEwBreAlp4GJVHQfZ8vBCqzfLWCG9U20aluSZ8ji+NPvWKiFHZj0vIS0JP04EcMTPE8sWctZbiaTj5uDL3d4VGH08FnT55TqyX+hR0P1f5SKZYi58yROT0huo426Xmc3wNRKGaM0LprHLqWc/pb7rHaxm9GpIi/QnY/gYhCPA2iXAH7mxiBpaT40Q8C2Lvy4NTN9uWzwXjCMNoNSbkjlOlWBjeOSO31gmS5yYzBJH5aOF6UvsSt8MrqNITcD1OXGqyNo8KgoeFUTPbEFJjqO1aseqNGC5LaAYT9RKzJLWA6VrNnwEd/ZhB596xbl8apx0NcvfKR44QqKTJO8m0JZtdmWtiUchN624bTtXvw3x3M/5CDkc1uJoQx1IxqbPMf8cE7BA0Nl9j6MLPleWP2GsbN0YMU8J0O8fkkrrGpTtE9HTdx582FIq6yLoLWgUbgMTW7eNQmyMZ3mK6W2LKe7h9HYX4hvZD0I72R+9iu8nJ/tg3MiU/7+HhC6jSLQ+KmW4wOQLU7dltiO0Ds1bq4A"};
+const SECRET={"s": "h7sai1C40j1yfDfFsypb6w==", "i": "q+JDLYsonjI7kjWd", "c": "2Bff3+jKD5lhN/rp5ZUZe7n6tdfya0JgYTVc0kVD9G7Mew1Dss2a1hcnFi9lWnqeMXyx4/grIbwXTTC2DpKYRhjwbMj6ODNTOHN82QX4DiriExN0rhcSxgj/9RUJmZjTPa9/r6yjYXYERfwZQygyiAG4lw/D0iCDvOKEMVtvvg3jdIyOibGh/GiYyXgp3M+Mm9QRt3V7cn8vCTH4rX6N5WfcEZIFyWKrZsy89l/FDR9EXFi4W1T3gZc1vCYctMOFj7reFyo99nzLk+RvPPZviw+QhPPl34pBtrgoHs/T25wREc+nht8FiPnFITLIH2x3sYjjBLGnRhKzP14+JLbJZbU1Es+a8/afyqrM2w=="};
 async function unlock(pw){
   const d=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
@@ -887,7 +887,7 @@ function showOrga(p0,PR={}){
       ${PR[p.id]||(p.place&&PR[p.place.n])?`<div class="oprice">💶 ${PR[p.id]||PR[p.place.n]}</div>`:''}${todo?`<label class="otodo"><input type="checkbox" data-k="${key}" ${ck[key]?'checked':''}> <a href="${todo[1]}" target="_blank">${todo[0]}</a></label>`:''}</div></div>`;
   }).join('');
   const o=document.createElement('div'); o.className='orga';
-  o.innerHTML=`<div class="obox"><p class="eyebrow">Nur für Nico 🤫</p><h2>Ihr Plan für den 30.01.</h2>
+  o.innerHTML=`<div class="obox"><p class="eyebrow">Nur für Nico 🤫</p><h2>Ihr Plan für den 06.02.</h2>
     <p class="lead" style="font-size:15px">Alles, was du noch buchen oder reservieren musst. Haken setzen, wenn erledigt.</p>
     <div class="card olist">${rows}</div>
     <p class="otip">💡 Parken: Parkhaus „Harburg Carrée“, Wilstorfer Straße 48, 2 Min. zu Fuß zum Spa. Öffnungszeiten vom Parkhaus beachten. In die Stadt dann mit der S-Bahn ab Harburg Rathaus.</p></div>`;
@@ -895,7 +895,7 @@ function showOrga(p0,PR={}){
   o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ ck[c.dataset.k]=c.checked; try{localStorage.setItem('wt-orga-ck-v2',JSON.stringify(ck));}catch(e){} });
 }
 document.getElementById('send').onclick=async()=>{
-  const text='Mein Wellness-Tag am 30.01. in Hamburg:\n\n'+summary().join('\n')+'\n\nReserviert! ❤️\n\nDein Spickzettel: '+orgaLink();
+  const text='Mein Wellness-Tag am 06.02. in Hamburg:\n\n'+summary().join('\n')+'\n\nReserviert! ❤️\n\nDein Spickzettel: '+orgaLink();
   if (navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name==='AbortError') return; } }
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 };
