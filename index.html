@@ -335,7 +335,7 @@ const PLACES = {
       {n:'Vintage Café',a:'Harburg',d:'Hafermilch & veganes Avocado-Sandwich',ll:[53.46388,9.98312]}],
   cafe:[{n:'Café Beerental',a:'Harburg',d:'Ruhig gelegen, immer vegane Torte',ll:[53.44907,9.95289]},
         {n:'Manos Vegan Cake',veg:1,a:'Ottensen',d:'Alles vegan: Kuchen & Torten',ll:[53.55448,9.93074]},
-        {n:'Vintage Café',a:'Harburg',d:'Gemütlich, gleich beim Hotel',ll:[53.46388,9.98312]},
+        {n:'Vintage Café',a:'Harburg',d:'Gemütlich, nah am Spa',ll:[53.46388,9.98312]},
         {n:'Kjeks',veg:1,a:'Schanze',d:'Vegane Cookies, Donuts & Kuchen',ll:[53.56247,9.96556]},
         {n:'Deathpresso',a:'Schanze',d:'Vegane Cheesecakes',ll:[53.55888,9.96361]},
         {n:'Café Koppel',a:'St. Georg',d:'Vegetarisch, versteckt im Hinterhof',ll:[53.5574,10.0136],veg:2}],
@@ -382,9 +382,6 @@ const IDEAS = {
     {id:'shopping',em:'🛍️',t:'Bummeln in der Innenstadt',s:'Ein bisschen stöbern'},
     {id:'kino',em:'🎬',t:'Kino',s:'Popcorn inklusive'},
     {id:'couch',em:'🛋️',t:'Heim & Couch',s:'Zuhause weiterkuscheln'}
-  ],
-  'Übernachten':[
-    {id:'hotel',em:'🛏️',t:'Eine Nacht in Hamburg',s:'Und morgens nochmal los',food:'hotel'}
   ]
 };
 const ALL = Object.values(IDEAS).flat();
@@ -498,7 +495,7 @@ function openLeg(i){
     const min=legMin(m,L.d); if(m==='walk'&&L.d>4) return;
     const tip={walk:'Gemütlich laufen, unterwegs gucken.',
       bahn:cityTrip?'Ab „Harburg Rathaus“ fährt die S-Bahn direkt Richtung Innenstadt. Kein Parkplatz-Stress.':'S-Bahn, U-Bahn oder Bus. Kein Parkplatz-Stress.',
-      car:cityTrip?'Ehrlich: Parken in der City ist samstags teuer und voll. Besser Auto am Hotel lassen und Bahn fahren.':'Inkl. ca. 10 Min. Parkplatz suchen.'}[m];
+      car:cityTrip?'Ehrlich: Parken in der City ist samstags teuer und voll. Besser Auto im Parkhaus Harburg Carrée lassen und Bahn fahren.':'Inkl. ca. 10 Min. Parkplatz suchen.'}[m];
     const b=document.createElement('div'); b.className='legopt'+((p.mode||(L.d<1.3?'walk':'bahn'))===m?' on':'');
     b.innerHTML=`<button class="lpick"><b>${MODES[m].em} ${MODES[m].t} · ca. ${min} Min.</b><small>${tip}</small></button>
       <a class="lgo" href="${appleDir(L.from,L.to,m)}" target="_blank" rel="noopener" aria-label="Route">↗︎</a>`;
@@ -511,7 +508,7 @@ function openLeg(i){
   });
   if(cityTrip){
     const t=document.createElement('p'); t.className='legtip';
-    t.textContent='💡 Unser Plan: Auto morgens am Hotel parken, zu Fuß zum Spa und danach mit der S-Bahn in die Stadt.';
+    t.textContent='💡 Unser Plan: Auto im Parkhaus Harburg Carrée (Wilstorfer Str. 48) lassen, 2 Min. zu Fuß zum Spa, danach mit der S-Bahn in die Stadt.';
     o.appendChild(t);
   }
   openSheet();
@@ -893,7 +890,7 @@ function showOrga(p0,PR={}){
   o.innerHTML=`<div class="obox"><p class="eyebrow">Nur für Nico 🤫</p><h2>Ihr Plan für den 30.01.</h2>
     <p class="lead" style="font-size:15px">Alles, was du noch buchen oder reservieren musst. Haken setzen, wenn erledigt.</p>
     <div class="card olist">${rows}</div>
-    <p class="otip">💡 Auto morgens am B&B Harburg parken (Stellplatz vorher reservieren), zu Fuß zum Spa, danach S-Bahn ab Harburg Rathaus.</p></div>`;
+    <p class="otip">💡 Parken: Parkhaus „Harburg Carrée“, Wilstorfer Straße 48, 2 Min. zu Fuß zum Spa. Öffnungszeiten vom Parkhaus beachten. In die Stadt dann mit der S-Bahn ab Harburg Rathaus.</p></div>`;
   document.body.appendChild(o);
   o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ ck[c.dataset.k]=c.checked; try{localStorage.setItem('wt-orga-ck-v2',JSON.stringify(ck));}catch(e){} });
 }
